@@ -1,0 +1,1930 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>GeoClause · 承诺核对台</title>
+<style>* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+:root {
+  color-scheme: light;
+  --ink: #1a3330;
+  --sub: #526865;
+  --paper: #f7f8f5;
+  --line: #d8e0db;
+  --pine: #116554;
+  --sea: #164a40;
+  --light: #e6f3eb;
+  --warn: #a6331f;
+  --amber: #865704;
+  font:
+    15px/1.65 'PingFang SC',
+    'Microsoft YaHei',
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+body {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+p,
+blockquote {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(24px, 2.25vw, 34px);
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  margin: 9px 0 23px;
+}
+h2 {
+  font-size: 19px;
+}
+h3 {
+  font-size: 15px;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  max-width: 100%;
+}
+button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 550;
+  cursor: pointer;
+  padding: 7px 14px;
+  gap: 7px;
+  line-height: 1.6;
+}
+button:hover {
+  background: #eff4f1;
+  border-color: #a4bdb1;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button.primary {
+  background: var(--sea);
+  border-color: var(--sea);
+  color: white;
+}
+button.primary:hover {
+  background: var(--pine);
+}
+button.quiet,
+.textbtn {
+  font-size: 13px;
+  border-color: transparent;
+  background: transparent;
+  padding: 5px 6px;
+  color: var(--pine);
+}
+button.textbtn {
+  color: var(--sub);
+  padding: 5px 9px;
+}
+button.textbtn:hover,
+button.quiet:hover {
+  background: #e2ece7;
+  color: var(--sea);
+}
+button:focus-visible,
+input:focus,
+textarea:focus,
+select:focus,
+summary:focus-visible {
+  outline: 3px solid #399e8c50;
+  outline-offset: 1px;
+  border-color: var(--pine);
+}
+input,
+textarea,
+select {
+  display: block;
+  width: 100%;
+  padding: 9px 12px;
+  margin-top: 5px;
+  font-weight: 400;
+  font-size: 14px;
+}
+input[type='date'] {
+  min-width: 0;
+  min-height: 43px;
+}
+textarea {
+  line-height: 1.8;
+  resize: vertical;
+}
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #405450;
+  margin: 13px 0 0;
+  min-width: 0;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+.bar,
+main {
+  margin: auto;
+  max-width: 1480px;
+  padding: 0 clamp(22px, 4vw, 66px);
+}
+.bar,
+.brand,
+.tools,
+.row,
+.railHead,
+.tabs,
+.status,
+.diff,
+.pair {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bar,
+.row,
+.railHead {
+  justify-content: space-between;
+}
+.bar {
+  min-height: 75px;
+  flex-wrap: wrap;
+  padding-block: 15px;
+}
+.tools {
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.tools button:first-child {
+  border-color: transparent;
+}
+.brand {
+  font-size: 22px;
+  letter-spacing: -0.04em;
+  font-weight: 750;
+}
+.brand span {
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+  color: var(--sub);
+  padding-left: 13px;
+  border-left: 1px solid var(--line);
+  margin-left: 3px;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(205px, 21%) minmax(0, 1fr);
+  gap: clamp(22px, 3vw, 51px);
+  padding-block: 34px;
+}
+aside {
+  min-width: 0;
+  border-right: 1px solid var(--line);
+  padding-right: clamp(16px, 2.1vw, 36px);
+}
+#project {
+  font-size: 18px;
+}
+#summary {
+  margin: 12px 0 26px;
+  font-size: 13px;
+  color: var(--sub);
+}
+.track {
+  background: #e1e7e4;
+  border-radius: 9px;
+  overflow: hidden;
+  height: 7px;
+  display: flex;
+  margin: 10px 0;
+}
+.track svg {
+  width: 100%;
+  height: 100%;
+}
+nav {
+  max-height: 70vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 10px 0 24px;
+}
+.item {
+  flex-shrink: 0;
+  display: block;
+  text-align: left;
+  white-space: normal;
+  padding: 13px 15px 14px;
+  border: 1px solid transparent;
+  background: transparent;
+  min-width: 0;
+  border-radius: 10px;
+  line-height: 1.6;
+}
+.item[aria-current='true'] {
+  border-color: #99bcab;
+  background: white;
+  box-shadow: 0 2px 8px #0a4f3810;
+}
+.item[aria-current='true'] .qid {
+  color: var(--pine);
+}
+.item .line {
+  display: flex;
+  justify-content: space-between;
+  gap: 9px;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--sub);
+  font-weight: 500;
+}
+.item .clip {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+.qid {
+  font-family: Consolas, monospace;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.privacy,
+footer,
+.muted,
+#source,
+#expiry {
+  color: var(--sub);
+  font-size: 13px;
+}
+.privacy {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  line-height: 1.85;
+}
+.privacy b {
+  color: var(--pine);
+}
+.desk,
+.workspace > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--sub);
+  min-width: 0;
+}
+#label .qid {
+  color: var(--pine);
+  font-size: 14px;
+  max-width: 12em;
+}
+.flags > div:last-child {
+  flex-shrink: 0;
+}
+.flags {
+  flex-wrap: wrap;
+}
+.evidence {
+  background: #e8f1ea;
+  border-radius: 12px;
+  padding: 20px 25px 19px;
+  color: #133e33;
+  border: 1px solid #d1e2d4;
+}
+.evidence h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--pine);
+}
+.evidence h3:before {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 15px;
+  background: var(--pine);
+  border-radius: 2px;
+}
+blockquote {
+  font-weight: 600;
+  font-size: clamp(17px, 1.36vw, 21px);
+  line-height: 1.75;
+  margin: 8px 0 3px;
+}
+#terms {
+  display: flex;
+  gap: 6px 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 15px;
+  font-size: 13px;
+}
+.term {
+  display: inline-block;
+  padding: 2px 9px;
+  border: 1px solid #d4e0d6;
+  border-radius: 6px;
+  background: #ffffffc4;
+}
+.value {
+  background: #216956;
+  color: white;
+  border-color: transparent;
+}
+.badword {
+  color: #913b2d;
+  background: #fff9f4;
+  border-color: #e9d9cd;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 1.09fr 1fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+.panel,
+#comparison:not(:empty) {
+  background: white;
+  border: 1px solid var(--line);
+  padding: clamp(16px, 1.55vw, 25px);
+  border-radius: 12px;
+}
+.panel > .row:first-child {
+  min-height: 35px;
+}
+.tabs {
+  background: #f0f3f0;
+  padding: 3px;
+  border-radius: 8px;
+  gap: 1px;
+}
+.tabs button {
+  border: 1px solid transparent;
+  padding: 4px 12px;
+  font-size: 13px;
+  background: transparent;
+  color: var(--sub);
+  border-radius: 6px;
+}
+.tabs button[aria-pressed='true'] {
+  background: white;
+  border-color: #dde6df;
+  color: var(--sea);
+  box-shadow: 0 1px 3px #14372c14;
+}
+#sampleText {
+  font-size: 16px;
+  min-height: 106px;
+  background: #fcfdfa;
+  color: var(--ink);
+  padding: 13px 14px;
+}
+details {
+  margin-top: 15px;
+  border-top: 1px solid #e3e9e4;
+  padding-top: 12px;
+}
+details summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--pine);
+  overflow-wrap: anywhere;
+}
+.pair {
+  align-items: flex-start;
+  gap: 13px;
+}
+.pair > * {
+  flex: 1;
+  min-width: 0;
+}
+.row.end {
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+.risk {
+  --tone: #ac3820;
+  --tint: #fdf0ea;
+}
+.aligned,
+.improved {
+  --tone: #166650;
+  --tint: #e7f5ec;
+}
+.review,
+.incomparable,
+.regressed {
+  --tone: #8c5602;
+  --tint: #fff5de;
+}
+.absent,
+.lost,
+.changed,
+.unchanged,
+.incomplete {
+  --tone: #53656e;
+  --tint: #edf2f4;
+}
+.tag {
+  display: inline-block;
+  background: var(--tint);
+  color: var(--tone);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.status {
+  font-size: 19px;
+  color: var(--tone);
+  line-height: 1.5;
+  font-weight: 650;
+}
+.status:before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: var(--tone);
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px var(--tint);
+  margin: 0 3px 0 4px;
+}
+.finding {
+  padding: 12px 14px;
+  background: var(--tint);
+  border-radius: 8px;
+  color: var(--tone);
+  margin: 10px 0;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.finding b,
+.tip b {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+.sentence {
+  font-size: 13px;
+  color: var(--sub);
+  margin-top: 5px;
+}
+.tip {
+  font-size: 14px;
+  margin-top: 16px;
+  line-height: 1.75;
+}
+.tip + .tip {
+  border-top: 1px dashed var(--line);
+  padding-top: 14px;
+}
+#comparison:not(:empty) {
+  margin-top: 18px;
+  padding-block: 16px;
+}
+.diff {
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.diff b {
+  margin-right: 9px;
+  color: var(--tone);
+}
+.diff + p {
+  margin-top: 7px;
+}
+footer {
+  margin-top: 20px;
+}
+dialog {
+  background: white;
+  color: var(--ink);
+  padding: 24px 27px 26px;
+  border: 0;
+  border-radius: 16px;
+  width: min(610px, 94vw);
+  max-height: 92dvh;
+  box-shadow: 0 12px 70px #13262221;
+}
+dialog::backdrop {
+  background: #1028246b;
+}
+dialog p {
+  font-size: 14px;
+  margin: 11px 0 16px;
+}
+dialog h3 {
+  margin-top: 17px;
+}
+#guide p {
+  color: var(--sub);
+}
+#editorError {
+  color: var(--warn);
+  font-size: 14px;
+}
+.warning {
+  color: var(--amber);
+  font-size: 13px;
+}
+#confirm {
+  width: min(420px, 94vw);
+}
+#toast {
+  max-width: 90vw;
+  overflow-wrap: anywhere;
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: white;
+  padding: 11px 19px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+@media (max-width: 1040px) {
+  main {
+    grid-template-columns: 206px minmax(0, 1fr);
+    gap: 22px;
+    padding-inline: 23px;
+  }
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  .bar {
+    padding-inline: 23px;
+  }
+}
+@media (max-width: 765px) {
+  .bar {
+    padding: 14px 17px;
+    gap: 12px;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  .tools {
+    width: 100%;
+    gap: 5px;
+    justify-content: space-between;
+  }
+  .tools button {
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+  .tools #help {
+    padding-left: 0;
+  }
+  main {
+    display: block;
+    padding: 19px 17px;
+  }
+  aside {
+    border: none;
+    padding: 0 0 9px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+  aside > .row h3,
+  .privacy {
+    display: none;
+  }
+  aside > .row {
+    float: right;
+    margin-top: -38px;
+  }
+  #summary {
+    margin: 0 0 4px;
+  }
+  .track {
+    display: none;
+  }
+  #summary span {
+    display: none;
+  }
+  nav {
+    flex-direction: row;
+    overflow-x: auto;
+    margin: 9px -4px 1px;
+    padding: 3px 4px 8px;
+  }
+  .item {
+    flex: 0 0 175px;
+    background: white;
+    border-color: var(--line);
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+  .item[aria-current='true'] {
+    background: #e8f1ea;
+  }
+  .item .line {
+    margin-bottom: 4px;
+  }
+  h1 {
+    font-size: 23px;
+    margin: 6px 0 16px;
+  }
+  .flags {
+    gap: 1px;
+  }
+  .flags .textbtn {
+    padding: 5px 6px;
+  }
+  #label .qid {
+    max-width: 5em;
+  }
+  .evidence {
+    padding: 15px 16px;
+  }
+  .workspace {
+    gap: 12px;
+    margin-top: 12px;
+  }
+  #comparison:not(:empty) {
+    margin-top: 12px;
+  }
+  dialog {
+    padding: 20px;
+  }
+  .pair {
+    flex-direction: column;
+    gap: 0;
+  }
+  .pair > * {
+    width: 100%;
+  }
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+@media (max-width: 375px) {
+  .tools button {
+    font-size: 12px;
+    padding: 7px 5px;
+  }
+  #label {
+    font-size: 12px;
+  }
+  .brand span {
+    font-size: 13px;
+  }
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#153e36"/><path d="M14 8H8v18h6m6-18h6v18h-6" fill="none" stroke="#edffeb" stroke-width="2.1"/><path d="m12 17 4 4 7-9" fill="none" stroke="#a6e7a6" stroke-width="2.5"/></svg>GeoClause <span>承诺核对台</span></div>
+  <div class="tools">
+    <button id="help">使用说明</button><button id="load">导入 JSON</button><button id="save">保存项目</button><button id="report" class="primary">导出报告 ↓</button>
+    <input hidden type="file" id="file" accept=".json,application/json">
+  </div>
+</div></header>
+<main>
+  <aside>
+    <div class="railHead"><h2 id="project">虚构示例</h2><button id="reset" class="quiet">新建项目</button></div>
+    <div id="summary"></div>
+    <div class="row"><h3>核对清单</h3><button id="add" class="quiet">＋ 新增</button></div>
+    <nav id="cases" aria-label="问题列表"></nav>
+    <div class="privacy"><b>●&ensp;仅在本页处理</b><br>关页前请保存 JSON。项目和报告都含原文，转发前请脱敏。</div>
+  </aside>
+  <section class="desk">
+    <div class="row flags"><div id="label"></div><div><button id="edit" class="textbtn">编辑规则</button><button id="copycase" class="textbtn">复制</button><button id="remove" class="textbtn">删除</button></div></div>
+    <h1 id="question"></h1>
+    <section class="evidence">
+      <div class="row"><h3>核准依据</h3><span id="expiry"></span></div>
+      <blockquote id="quote"></blockquote>
+      <div id="source"></div>
+      <div id="terms"></div>
+    </section>
+    <section class="workspace">
+      <div class="panel" id="entry"></div>
+      <div class="panel verdict" aria-live="polite" id="result"></div>
+    </section>
+    <div id="comparison"></div>
+    <footer>仅按已填规则核对文字。请核实原件、实际主体和发布权限。工具不会访问引文网址或调用模型。</footer>
+  </section>
+</main>
+<dialog id="rules">
+  <form id="ruleForm">
+    <div class="row"><h2 id="editorTitle">编辑核对规则</h2><button type="button" class="textbtn" data-close>取消</button></div>
+    <p class="muted">一题核对一条承诺。原件有多种适用场景时，请拆成多项。</p>
+    <div class="pair"><label>核对对象<select name="kind"><option value="draft">自有文案</option><option value="answer">AI 搜索回答</option></select></label>
+    <label>主体名称或型号<input required maxlength="160" name="subject" placeholder="青屿器材"></label></div>
+    <label>采购问题<input required maxlength="1000" name="question" placeholder="现货接头多久能发出？"></label>
+    <label>资料标题（主体仅在标题中时填写）<input name="heading" maxlength="400" placeholder="原文的标题或表头，勿自行补写"></label>
+    <label>依据原句<textarea name="quote" required rows="2" maxlength="4000" placeholder="请粘贴一条含条件的完整原话"></textarea></label>
+    <div class="pair"><label>依据地址或文档版本<input required name="source" maxlength="2000" placeholder="核准报价单 · 第 2 版"></label><label>有效期至（可留空）<input type="date" name="validUntil"></label></div>
+    <label>核对值<input name="value" required maxlength="160" placeholder="36小时|36h"></label>
+    <div class="pair"><label>必备条件（每行一组）<textarea name="conditions" rows="4" placeholder="现货|在库品&#10;最快&#10;发货|发出"></textarea></label>
+    <label>冲突词（每行一组）<textarea name="forbidden" rows="4" placeholder="到货|送达&#10;保证"></textarea></label></div>
+    <p class="muted">同义写法用 | 分隔。条件必须与主体和核对值出现在同一句。冲突词命中任一组就会提示风险。仅填写已确认的等价写法。</p>
+    <p class="warning" id="scopeNotice">更改规则将用新条件重新检查这道题的全部样本。需要保留历史口径时，请先保存原项目。</p>
+    <div id="editorError" role="alert"></div>
+    <div class="row end"><button type="submit" class="primary">应用规则</button></div>
+  </form>
+</dialog>
+<dialog id="guide">
+  <div class="row"><h2>三步核对一条承诺</h2><button data-close>关闭</button></div>
+  <h3>1　从原件提取规则</h3>
+  <p>点击「新建项目」。填写一个采购问题，例如“现货多久发出？”。选一条已批准的原话，填写主体、核对值和每个不能丢的条件。把“送达”列入“发货”的冲突词。核对值也可以是“免费更换”这样的文字。</p>
+  <h3>2　粘贴原文，保留引文</h3>
+  <p>把文案或回答原样贴入初测。AI 搜索另填实际入口、模型、模式、地区和实际引用的资料原句。引文与登记依据相符，也可能被回答曲解。网址不会被打开。</p>
+  <h3>3　改稿后复测</h3>
+  <p>添加复测，粘贴新稿或同题新回答。入口变化、模型未知等情况会单列。只有可比样本从风险变成条件齐全，才算文字改善。提及消失会单列。</p>
+  <h3>如何解读结果</h3>
+  <p>条件齐全只代表命中规则。转述、疑问、否定、多对象、单位换算都可能误判。未识别到承诺时，请检查别名和单位。没有可核实的来源时，先补材料。搜索效果与询盘需另行测量。</p>
+  <p>按「保存项目」下载可再次导入的 JSON，或导出 Markdown 报告。只在本页内存里处理，刷新会丢弃尚未保存的内容。</p>
+  <button id="demo">重新载入虚构示例</button>
+</dialog>
+<dialog id="confirm"><h2 id="confirmTitle"></h2><p id="confirmBody"></p><div class="row end"><button data-close>取消</button><button id="proceed" class="primary">继续</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>需要启用 JavaScript 才能在本机运行核对。</noscript>
+<script>/* GeoClause. Same deterministic checks in a browser, Node and the agent skill. */
+(function (root, factory) {
+  'use strict';
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.GeoClause = factory();
+})(globalThis, function () {
+  'use strict';
+
+  const clean = (s) =>
+    s
+      .normalize('NFKC')
+      .toLowerCase()
+      .replace(/(\d),(?=\d{3}(?!\d))/g, '$1')
+      .replace(/[\s\u200B-\u200D\uFEFF]/gu, '')
+      .replace(/(?<![a-z\d.])\d+\.\d+(?=[\u4e00-\u9fff%°])/g, (n) => n.replace(/\.?0+$/, ''));
+  const variants = (s) => s.split('|').map((t) => clean(t));
+  const split = (s) =>
+    s
+      .split(/(?<=[。！？!?；;])|(?<=\.)(?=\s)|[\r\n]+/u)
+      .map((t) => t.trim())
+      .filter(Boolean);
+  const unknown = (s) =>
+    !s?.trim() ||
+    /^(?:未知|未披露|未记录|未提供|未公开|未标注|不详|不明|无|默认未知|待确认|待查|待定|未知版本|无来源|无资料|暂无来源|暂无数据|未知模型|未知地区|无数据|未显示|未说明|不清楚|待核实|未填写|平台未披露|平台未公开|unknown|none|tbd|n\/a|null|\?|-+)$/i.test(
+      s.trim(),
+    );
+  const required = (ok, msg) => {
+    if (!ok) throw new Error(msg);
+  };
+
+  function object(o, keys, name) {
+    required(o && typeof o === 'object' && !Array.isArray(o), name + ' 应为对象');
+    for (const k of Object.keys(o)) required(keys.includes(k), name + ' 含未知字段 ' + k.slice(0, 48));
+  }
+  function field(s, name, limit, optional = false) {
+    if (optional && s === undefined) return;
+    required(
+      typeof s === 'string' && (optional || clean(s)) && s.length <= limit,
+      name + (optional ? ' 须为文本，' : ' 不能为空，') + '最多 ' + limit + ' 字符',
+    );
+  }
+  function date(d, name) {
+    required(
+      typeof d === 'string' &&
+        /^\d{4}-\d\d-\d\d$/.test(d) &&
+        Number.isFinite(Date.parse(d)) &&
+        new Date(d).toISOString().startsWith(d),
+      name + ' 应为有效日期 YYYY-MM-DD',
+    );
+  }
+  function group(s, path) {
+    field(s, path, 160);
+    const a = variants(s);
+    required(a.length <= 10 && a.every(Boolean), path + ' 每组限 1–10 个非空写法，用 | 分隔');
+  }
+  function sample(s, p, allowIncomplete) {
+    object(s, ['text', 'date', 'channel', 'mode', 'model', 'region', 'citation', 'excerpt', 'note'], p);
+    field(s.text, p + '.text', 16000, allowIncomplete && s.text !== undefined);
+    if (!allowIncomplete || s.date !== '') date(s.date, p + '.date');
+    field(s.channel, p + '.channel', 120, allowIncomplete && s.channel !== undefined);
+    field(s.note, p + '.note', 2000, true);
+    for (const k of ['model', 'mode', 'region']) field(s[k], p + '.' + k, 120, true);
+    field(s.citation, p + '.citation', 2000, true);
+    field(s.excerpt, p + '.excerpt', 4000, true);
+    required(allowIncomplete || !s.excerpt?.trim() || s.citation?.trim(), p + ' 有引文时须记录出处');
+  }
+  function validate(input, { allowIncomplete = false } = {}) {
+    object(input, ['version', 'cases'], '文件');
+    required(input.version === 1, '需要 version 为数字 1 的文件');
+    required(
+      Array.isArray(input.cases) && input.cases.length >= 1 && input.cases.length <= 300,
+      'cases 应包含 1–300 项核对',
+    );
+    const ids = new Set();
+    input.cases.forEach((c, i) => {
+      const p = '第 ' + (i + 1) + ' 项';
+      object(
+        c,
+        [
+          'id',
+          'kind',
+          'subject',
+          'question',
+          'source',
+          'heading',
+          'quote',
+          'validUntil',
+          'value',
+          'conditions',
+          'forbidden',
+          'before',
+          'after',
+        ],
+        p,
+      );
+      field(c.id, p + ' 编号', 80);
+      required(!ids.has(clean(c.id)), p + ' 编号重复');
+      ids.add(clean(c.id));
+      required(['draft', 'answer'].includes(c.kind), p + ' kind 只能是 draft 或 answer');
+      group(c.subject, p + ' 主体');
+      field(c.question, p + ' 采购问题', 1000);
+      field(c.source, p + ' 依据出处', 2000);
+      field(c.heading, p + ' 资料标题', 400, true);
+      field(c.quote, p + ' 依据原句', 4000);
+      if (c.validUntil !== undefined && c.validUntil !== '') date(c.validUntil, p + ' 有效期');
+      group(c.value, p + ' 核对值');
+      for (const k of ['conditions', 'forbidden']) {
+        required(Array.isArray(c[k]) && c[k].length <= 16, p + ' ' + k + ' 应为 0–16 组数组');
+        c[k].forEach((t) => group(t, p + ' ' + k));
+      }
+      sample(c.before, p + (c.kind === 'answer' ? ' 初测' : ' 初稿'), allowIncomplete);
+      if (c.after !== undefined)
+        sample(c.after, p + (c.kind === 'answer' ? ' 复测' : ' 改稿'), allowIncomplete);
+    });
+  }
+
+  // 8天 must not match 18天 or 0.8天. ABC must not match ABC-Pro.
+  function contains(s, t) {
+    let at = -1;
+    while ((at = s.indexOf(t, at + 1)) >= 0) {
+      const prev = s[at - 1] || '',
+        next = s[at + t.length] || '';
+      if (
+        /^[一二三四五六七八九十百千万两零〇]/.test(t) &&
+        /[一二三四五六七八九十百千万两零〇]/.test(prev)
+      )
+        continue;
+      if (/^\d/.test(t) && /[-−负]/.test(prev)) continue;
+      if (/^\d/.test(t) && (/\d/.test(prev) || (prev === '.' && /\d/.test(s[at - 2])))) continue;
+      if (/\d$/.test(t) && (/\d/.test(next) || (next === '.' && /\d/.test(s[at + t.length + 1]))))
+        continue;
+      if (/^[a-z]/.test(t) && /[a-z0-9_-]/.test(prev)) continue;
+      if (/[a-z]/.test(t) && /\d$/.test(t) && /[a-z_+-]/.test(next)) continue;
+      if (/[a-z]$/.test(t) && /[a-z0-9_+-]/.test(next)) continue;
+      return true;
+    }
+    return false;
+  }
+  const has = (s, group) => variants(group).some((t) => contains(s, t));
+  const missing = (s, c) => c.conditions.filter((t) => !has(s, t));
+  const forbidden = (s, c) => c.forbidden.filter((t) => has(s, t));
+
+  // Compare only listed units. Unit conversion must be explicit in the rule.
+  const families = [
+    ['面/分钟', '页/分钟', '张/分钟', 'ppm', 'ipm'],
+    ['页', '面'],
+    ['°c', '摄氏度'],
+    [
+      '工作日',
+      '自然日',
+      '个工作日',
+      '日历日',
+      '小时',
+      '分钟',
+      '个月',
+      '天',
+      '周',
+      '年',
+      'h',
+      'hrs',
+      'days',
+    ],
+    ['元/件', '元/套', '万元', '元', '元/台', '元/个', '元/吨', '元/米', '美元', '元/片'],
+    [
+      '件',
+      '台',
+      '套',
+      '个',
+      '箱',
+      '片',
+      '只',
+      '批',
+      '支',
+      '本',
+      '册',
+      '块',
+      '枚',
+      '根',
+      '条',
+      '辆',
+      '批次',
+      'pcs',
+      '卷',
+      '包',
+      '张',
+      '瓶',
+    ],
+    ['kg', '公斤', '千克', '吨', '克', 'g'],
+    ['毫米', '厘米', '米', 'mm', 'cm', 'm'],
+    ['%', '‰'],
+  ];
+  function quantity(t) {
+    const m = t.match(/^(\d+(?:\.\d+)?)([^\d]+)$/u);
+    return m ? { number: m[1], unit: m[2] } : null;
+  }
+  function checkNumbers(s, c) {
+    const units = new Set();
+    const allowed = variants(c.value);
+    for (const v of allowed) {
+      const q = quantity(v);
+      if (q) for (const u of families.find((a) => a.includes(q.unit)) || [q.unit]) units.add(u);
+    }
+    const found = [];
+    if (units.size) {
+      const list = [...units].sort((a, b) => b.length - a.length);
+      for (const m of s.matchAll(/\d+(?:\.\d+)?/g)) {
+        const rest = s.slice(m.index + m[0].length);
+        const u = list.find(
+          (u) => rest.startsWith(u) && !(/[a-z]$/.test(u) && /[a-z]/.test(rest[u.length] || '')),
+        );
+        if (u) found.push(m[0] + u);
+      }
+    }
+    return { found, different: found.filter((v) => !allowed.includes(v)) };
+  }
+  function ambiguous(s) {
+    return /(?:没有|没法|未曾|不属|难以|未能|未确认|未证实|未保证|未提供|未获|存疑|不确定|误解|不正确|不实|不保证|不承诺|无法|不能|并非|不是|不含|不适用|不一定|不支持|不可|不提供|不可以|不满足|不具备|不给|不保修|不允许|不享|不具|不免费|不符合|不受理|不给予|不采用|不建议|不要|不代表|不等于|未必|否认|尚未|网传|据说|听说|谣言|传言|不属实|不准确|错误|是否|能否|吗[?。]?$|[?]|反例|澄清|误传|未经|暂无|尚无|并不|非现货|不在库|不发货|不享受|不予|不包括|未承诺)/u.test(
+      s,
+    );
+  }
+  // Require manual interpretation if a nearby qualifier reverses applicability,
+  // ordering or an inequality. Never take the mere presence of a term as assent.
+  function reversed(s, c) {
+    for (const group of [c.subject, c.value, ...c.conditions]) {
+      for (const t of variants(group)) {
+        if (
+          t.length > 1 &&
+          /[前后]$/.test(t) &&
+          s.includes(t.slice(0, -1) + (t.endsWith('后') ? '前' : '后'))
+        )
+          return true;
+        let i = -1;
+        while ((i = s.indexOf(t, i + 1)) !== -1) {
+          const left = s.slice(Math.max(0, i - 6), i),
+            right = s.slice(i + t.length, i + t.length + 5);
+          if (
+            /(?:非|未|不|没|无|免|无需|不再|无须|尚无|未满|不足|不到|除去|排除|除了|免于|无需等|未达到|低于|超过|大于|小于|少于|高于|低过|不满|[<>≤≥])$/.test(
+              left,
+            ) &&
+            !/(?:不低于|不高于|不超过|不少于|不小于|不大于)$/.test(left)
+          )
+            return true;
+          if (/^(?:以外|之外|除外|不算|之前|以前|前即可|前就|前最快|前可|前发|并非)/.test(right))
+            return true;
+          if (
+            /^\d/.test(t) &&
+            /^(?:以上|以下|以内|之内|起步|起价)/.test(right) &&
+            !clean(c.quote).includes(t + right.slice(0, 2))
+          )
+            return true;
+        }
+      }
+    }
+    return /无需|无须|不再|未含|未达|免审核|还没|不局限|不要求|不需要|不必|不属于|不受限|并未|并无/.test(
+      s,
+    );
+  }
+  function multiScope(s) {
+    return /(?:同行|竞品|对方|另外一家|其他供应商|另一家|其中一|两家|二者|前者|后者|另一款|两款|另有一家|其他厂家|别家|对手|其他品牌|相比|而非|但(?:是)?|然而|相反|除外|另一个|限定于|对比|相较|分别|甲方|乙方|其他厂|他家|只有部分|并且仅|[0-9](?:[~～—-]|到|至)\d)/u.test(
+      s,
+    );
+  }
+  function evidence(c, date) {
+    if (c.validUntil && date > c.validUntil) return '依据在本次采样时已经过期，请重新确认。';
+    if (unknown(c.source) || /^(?:待补|待核|未核实|缺失|待确认)/.test(c.source.trim()))
+      return '没有可定位的依据，请补充文档版本或原文地址。';
+    const lines = split(c.quote);
+    const valid =
+      lines.length === 1 &&
+      lines.every((line) => {
+        const s = clean(line);
+        return (
+          (has(s, c.subject) || has(clean(c.heading || ''), c.subject)) &&
+          has(s, c.value) &&
+          !missing(s, c).length &&
+          !forbidden(s, c).length &&
+          !ambiguous(s) &&
+          !reversed(s, c) &&
+          !multiScope(s) &&
+          !checkNumbers(s, c).different.length &&
+          checkNumbers(s, c).found.length <= 1
+        );
+      });
+    if (!valid)
+      return '请提供一条原句，保留核对值及所有必备条件。主体可在依据原句或资料标题中。多句、冲突或否定需人工确认。';
+    return '';
+  }
+  function locator(s) {
+    s = s.trim();
+    if (!/^https?:/i.test(s)) return s;
+    try {
+      const u = new URL(s);
+      if (u.username || u.password) return null;
+      u.hash = '';
+      return u.href;
+    } catch {
+      return null;
+    }
+  }
+  function citation(c, sample, blocked) {
+    if (c.kind === 'draft') return 'not_applicable';
+    if (!sample.citation?.trim()) return 'none';
+    const key = locator(c.source);
+    if (!key || key !== locator(sample.citation)) return 'other';
+    if (!sample.excerpt?.trim()) return 'link_only';
+    if (blocked) return 'partial';
+    // A locator alone cannot establish support. Match the entire atomic evidence sentence.
+    const quote = clean(c.quote).replace(/[。!?;]+$/u, '');
+    const hit = split(sample.excerpt).some((sentence) => {
+      const s = clean(sentence).replace(/[。!?;]+$/u, '');
+      return (
+        quote === s &&
+        has(s, c.value) &&
+        !missing(s, c).length &&
+        !forbidden(s, c).length &&
+        !ambiguous(s)
+      );
+    });
+    return hit ? 'matched' : 'partial';
+  }
+
+  function inspect(c, sample) {
+    const findings = [],
+      sentences = [];
+    const blocked = evidence(c, sample.date);
+    const add = (code, message, sentence = '') => findings.push({ code, message, sentence });
+    let review = false,
+      risk = false;
+    if (blocked) add('EVIDENCE', blocked, c.quote);
+    for (const sentence of split(sample.text)) {
+      const s = clean(sentence.replace(/https?:\/\/[^\s，。！？；]+/gi, ''));
+      const match = has(s, c.value);
+      const subject = has(s, c.subject);
+      const bad = forbidden(s, c);
+      const numbers = checkNumbers(s, c);
+      const gaps = missing(s, c);
+      const signal = gaps.length < c.conditions.length;
+      if (!match && !numbers.found.length && bad.length && !subject) {
+        review = true;
+        sentences.push(sentence);
+        add('SUBJECT', '其他句子出现冲突词，请确认是否也指向该承诺。', sentence);
+        continue;
+      }
+      if (!match && !numbers.found.length && !(subject && bad.length)) continue;
+      if (!match && !subject && !signal && !bad.length) continue;
+      sentences.push(sentence);
+      // A second supplier introduced after a comma can own the quantity.
+      const otherParty = s
+        .split(/[,：:]/)
+        .some(
+          (part) =>
+            !has(part, c.subject) &&
+            /^[\p{Script=Han}A-Za-z]{2,8}(?:机电|实业|器材|仪表|科技|集团|公司|商行|工厂|纸业|包装|印务)/u.test(
+              part,
+            ),
+        );
+      const context = ambiguous(s) || reversed(s, c) || otherParty;
+      if (!subject || context || multiScope(s) || numbers.found.length > 1) {
+        review = true;
+        if (!subject) add('SUBJECT', '本句没有明示核对主体，请核对归属。', sentence);
+        if (context) add('CONTEXT', '可能涉及否定、条件反转、引述或疑问，需阅读上下文。', sentence);
+        if (multiScope(s) || numbers.found.length > 1)
+          add('SCOPE', '含范围、对比或多组数值，需逐项拆分。', sentence);
+        continue;
+      }
+      if (!match && numbers.found.length && !numbers.different.length) {
+        review = true;
+        add('UNIT', '数值的边界或符号不同，请核对正负号和单位。', sentence);
+      }
+      if (!match && numbers.different.length) {
+        if (!signal && !bad.length && c.conditions.length) {
+          review = true;
+          add('UNIT', '出现同类单位的其他数值，请确认是否为同一指标。', sentence);
+          continue;
+        }
+        risk = true;
+        add(
+          'VALUE',
+          '核对值应为「' +
+            c.value.split('|')[0] +
+            '」，本句出现「' +
+            numbers.different.join('、') +
+            '」。',
+          sentence,
+        );
+      }
+      if (bad.length) {
+        risk = true;
+        add(
+          'FORBIDDEN',
+          '出现冲突词「' +
+            bad.flatMap((group) => variants(group).filter((t) => contains(s, t))).join('、') +
+            '」。',
+          sentence,
+        );
+      }
+      if (match && gaps.length) {
+        risk = true;
+        add('MISSING', '本句缺少「' + gaps.map((t) => t.split('|')[0]).join('、') + '」。', sentence);
+      }
+      if (match && numbers.different.length) {
+        review = true;
+        add('UNIT', '计量单位或计价口径不同，请复核。', sentence);
+      }
+    }
+    const status = blocked
+      ? 'review'
+      : risk
+        ? 'risk'
+        : review
+          ? 'review'
+          : sentences.length
+            ? 'aligned'
+            : 'absent';
+    if (status === 'absent') add('ABSENT', '未识别到目标承诺，不能据此认定已修复。');
+    return { status, citation: citation(c, sample, blocked), findings, sentences };
+  }
+  function compare(c, a, b) {
+    const reasons = [];
+    if (!b) return { state: 'single', reasons };
+    const names = { channel: '入口', model: '模型或版本', mode: '联网模式', region: '地区' };
+    for (const k of c.kind === 'answer' ? Object.keys(names) : ['channel']) {
+      const x = c.before[k],
+        y = c.after[k];
+      if (unknown(x) || unknown(y)) reasons.push(names[k] + '未记录或未知');
+      else if (x.trim() !== y.trim()) reasons.push(names[k] + '不同');
+    }
+    if (c.after.date < c.before.date) reasons.push('复测早于初测');
+    if ([a, b].some((t) => t.findings.some((f) => f.code === 'EVIDENCE')))
+      reasons.push('依据不足或过期');
+    let state = 'changed';
+    if (reasons.length) state = 'incomparable';
+    else if (a.status === b.status) state = 'unchanged';
+    else if (b.status === 'absent') state = 'lost';
+    else if (a.status === 'risk' && b.status === 'aligned') state = 'improved';
+    else if (a.status === 'aligned' && b.status === 'risk') state = 'regressed';
+    return { state, reasons };
+  }
+  function audit(input) {
+    validate(input);
+    const summary = {
+      total: input.cases.length,
+      aligned: 0,
+      risk: 0,
+      review: 0,
+      absent: 0,
+      paired: 0,
+      comparable: 0,
+      improved: 0,
+      regressed: 0,
+    };
+    const results = input.cases.map((c) => {
+      const before = inspect(c, c.before);
+      const after = c.after ? inspect(c, c.after) : null;
+      const comparison = compare(c, before, after);
+      if (after) {
+        summary.paired++;
+        if (comparison.state !== 'incomparable') summary.comparable++;
+        if (['improved', 'regressed'].includes(comparison.state)) summary[comparison.state]++;
+      }
+      const latest = after || before;
+      summary[latest.status]++;
+      const suggestion =
+        latest.status === 'review'
+          ? '暂缓给出承诺。核实主体、条件、原始凭证与有效期后再表述。'
+          : latest.status === 'absent'
+            ? '核实本题是否需要作答。未识别到目标承诺，保留本次样本。'
+            : latest.status === 'risk'
+              ? '撤回超出依据的表述。对照原句恢复条件，确认可公开范围后再改写。'
+              : '保留同一句中的适用条件，发布前复核来源、主体和时效。';
+      return { id: c.id, before, after, comparison, suggestion };
+    });
+    return { version: 1, summary, results };
+  }
+  return Object.freeze({ audit, validate });
+});
+</script>
+<script>(function (root, factory) {
+  'use strict';
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.GeoReport = factory();
+})(globalThis, function () {
+  'use strict';
+
+  const statuses = {
+    aligned: '条件对齐',
+    risk: '有风险',
+    review: '待复核',
+    absent: '未识别',
+  };
+  const citations = {
+    none: '未提供引用',
+    link_only: '仅有链接',
+    partial: '引文不完整',
+    matched: '引文匹配',
+    other: '引用了其他来源',
+    not_applicable: '无需引用',
+  };
+  const types = {
+    draft: { name: '内容草稿', before: '初稿', after: '改稿', improved: '改稿改善' },
+    answer: { name: 'AI 回答', before: '初测', after: '复测', improved: '复测改善（仅文字变化）' },
+  };
+  function comparison(type, state) {
+    return {
+      single: '仅有' + type.before,
+      incomparable: type.after + '不可比',
+      improved: type.improved,
+      regressed: type.after + '新增风险',
+      lost: type.after + '未识别到目标承诺',
+      unchanged: '判定未变',
+      changed: '判定有变化',
+    }[state];
+  }
+  const citationAdvice = {
+    none: '回看采样记录。原答未给引用时保留未引用状态，不要代填。',
+    link_only: '按原始采样记录补录相关引文。仅有链接时无法核对引文内容。',
+    partial: '逐句对照引文与有效依据，核实原文是否包含数值和全部必要条件。',
+    other: '核对回答实际引用的来源，确认它是否适用于本项说法。',
+  };
+
+  // All supplied text stays on one line, outside link destinations and HTML.
+  // Escapes also apply to messages and suggestions derived from the sample.
+  function safe(value) {
+    return String(value ?? '')
+      .replace(/\r\n|[\n\r\u0085\u2028\u2029]/g, ' ↵ ')
+      .replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, ' ')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/[\\\x60*_{}\[\]()!|~$^]/g, '\\$&')
+      .replace(/@/g, '&#64;');
+  }
+
+  function choices(value) {
+    const options = value.split('|').map((term) => safe(term.trim()));
+    return options.length === 1 ? options[0] : '（' + options.join('或') + '）';
+  }
+
+  function sample(lines, label, original, check, isAnswer) {
+    const title = [label, statuses[check.status]];
+    if (isAnswer) title.push(citations[check.citation]);
+    lines.push('### ' + title.join(' · '), '');
+    const details = [safe(original.date), (isAnswer ? '渠道 ' : '发布位置 ') + safe(original.channel)];
+    for (const [field, name] of [
+      ['model', '模型'],
+      ['mode', '模式'],
+      ['region', '地区'],
+    ]) {
+      if (original[field]) details.push(name + ' ' + safe(original[field]));
+    }
+    lines.push(
+      (isAnswer ? '- **采样信息** ' : '- **稿件信息** ') + details.join(' · '),
+      '- **原文** ' + safe(original.text),
+    );
+    if (original.note?.trim()) lines.push('- **复核备注** ' + safe(original.note));
+    if (isAnswer || original.citation || original.excerpt) {
+      lines.push('- **引用来源** ' + safe(original.citation || '未提供'));
+      lines.push('- **引文摘录** ' + safe(original.excerpt || '未提供'));
+    }
+
+    const issues = new Map();
+    for (const finding of check.findings) {
+      const sentence = finding.sentence || '';
+      if (!issues.has(sentence)) issues.set(sentence, new Set());
+      issues.get(sentence).add(finding.message);
+    }
+    for (const sentence of new Set(check.sentences)) {
+      if (sentence && sentence !== original.text && !issues.has(sentence)) {
+        lines.push('- **相关原句** ' + safe(sentence));
+      }
+    }
+    for (const [sentence, messages] of issues) {
+      if (sentence && sentence !== original.text) lines.push('- **相关原句** ' + safe(sentence));
+      for (const message of messages) lines.push('- **核查发现** ' + safe(message));
+    }
+    lines.push('');
+  }
+
+  function overview(lines, type, rows, showTable) {
+    const answer = type === types.answer;
+    lines.push('## ' + type.name + '概览', '');
+    const pairs = rows.filter((row) => row.after);
+    if (pairs.length) {
+      const count = (state) => pairs.filter((row) => row.comparison.state === state).length;
+      const skipped = count('incomparable');
+      lines.push(
+        type.before +
+          '与' +
+          type.after +
+          '共 ' +
+          pairs.length +
+          ' 组，其中 ' +
+          (pairs.length - skipped) +
+          ' 组可比，' +
+          skipped +
+          ' 组不可比。' +
+          type.improved +
+          ' ' +
+          count('improved') +
+          ' 组，新增风险 ' +
+          count('regressed') +
+          ' 组，转为未识别 ' +
+          count('lost') +
+          ' 组。',
+        '',
+      );
+    }
+    if (answer) {
+      const matched = rows.filter((row) => (row.after || row.before).citation === 'matched').length;
+      lines.push(
+        '最新的 ' +
+          rows.length +
+          ' 条 AI 回答中，' +
+          matched +
+          ' 条引文匹配，' +
+          (rows.length - matched) +
+          ' 条需核查引用。',
+        '',
+        '引文匹配只说明所填出处一致，所填引文中有一句与登记的依据原句匹配。回答仍可能曲解引文。',
+        '',
+      );
+    }
+    if (!showTable) return;
+    const columns = ['编号', type.before, type.after];
+    if (answer) columns.push('最新引用');
+    columns.push('变化');
+    lines.push('| ' + columns.join(' | ') + ' |', '| ' + columns.map(() => '---').join(' | ') + ' |');
+    for (const row of rows) {
+      const id = safe(row.id).replace(/\\\|/g, '&#124;');
+      const fields = [id, statuses[row.before.status], row.after ? statuses[row.after.status] : '—'];
+      if (answer) fields.push(citations[(row.after || row.before).citation]);
+      fields.push(comparison(type, row.comparison.state));
+      lines.push('| ' + fields.join(' | ') + ' |');
+    }
+    lines.push('');
+  }
+
+  function markdown(input, result) {
+    const items = new Map(input.cases.map((item) => [item.id, item]));
+    const groups = Object.entries(types)
+      .map(([kind, type]) => ({
+        type,
+        rows: result.results.filter((row) => items.get(row.id).kind === kind),
+      }))
+      .filter((group) => group.rows.length);
+    const lines = [
+      '# GeoClause 产品说法核查报告',
+      '',
+      '共核查 ' + result.summary.total + ' 条说法。每条以最新记录为准。',
+      '',
+      '| 最新结果 | ' + groups.map((g) => g.type.name).join(' | ') + ' |',
+      '| --- | ' + groups.map(() => '---:').join(' | ') + ' |',
+      '| 核查条数 | ' + groups.map((g) => g.rows.length).join(' | ') + ' |',
+    ];
+    for (const [key, label] of Object.entries(statuses)) {
+      const counts = groups.map(
+        (g) => g.rows.filter((row) => (row.after || row.before).status === key).length,
+      );
+      lines.push('| ' + label + ' | ' + counts.join(' | ') + ' |');
+    }
+    lines.push(
+      '',
+      '判定只依据输入的证据和规则，未联网核实来源。措辞或单位变化也可能导致未识别，不能据此认定错误已纠正。',
+      '',
+    );
+    for (const { type, rows } of groups) {
+      if (result.results.length > 1 || type === types.answer || rows[0].after) {
+        overview(lines, type, rows, result.results.length > 1);
+      }
+    }
+    for (const [index, row] of result.results.entries()) {
+      const item = items.get(row.id);
+      const answer = item.kind === 'answer';
+      const type = types[item.kind];
+      lines.push('## ' + (index + 1) + '. ' + choices(item.subject) + ' · ' + safe(row.id), '');
+      lines.push('- **样本类型** ' + type.name);
+      if (item.question) lines.push('- **核查问题** ' + safe(item.question));
+      lines.push('- **证据来源** ' + safe(item.source || '未提供'));
+      if (item.heading) lines.push('- **资料标题** ' + safe(item.heading));
+      lines.push('- **证据原文** ' + safe(item.quote || '未提供'));
+      if (item.validUntil) lines.push('- **有效期至** ' + safe(item.validUntil));
+      lines.push('- **核查值** ' + choices(item.value));
+      if (item.conditions.length) {
+        lines.push('- **必要条件** ' + item.conditions.map(choices).join('、'));
+      }
+      if (item.forbidden.length) {
+        lines.push('- **冲突说法** ' + item.forbidden.map(choices).join('、'));
+      }
+      lines.push('');
+      sample(lines, type.before, item.before, row.before, answer);
+      if (row.after) {
+        sample(lines, type.after, item.after, row.after, answer);
+        lines.push('### ' + comparison(type, row.comparison.state), '');
+      }
+      for (const reason of row.comparison.reasons) {
+        const wording = answer
+          ? reason
+          : reason.replace(/初测/g, '初稿').replace(/复测/g, '改稿').replace(/入口/g, '发布位置');
+        lines.push('- **比较依据** ' + safe(wording));
+      }
+      if (row.comparison.state === 'incomparable') {
+        lines.push(
+          answer
+            ? '- **复测建议** 先核实上述差异，再按相同条件重新采样。'
+            : '- **改稿建议** 先核实两版稿件的发布位置、日期和适用依据，再比较文字。',
+        );
+      }
+      lines.push('- **处理建议** ' + safe(row.suggestion));
+      const advice = citationAdvice[(row.after || row.before).citation];
+      if (answer && advice) lines.push('- **引用核查** ' + advice);
+      lines.push('');
+    }
+    return lines.join('\n');
+  }
+
+  return { markdown };
+});
+</script>
+<script>const EXAMPLE = {"version":1,"cases":[{"id":"A01","kind":"answer","subject":"青屿器材","question":"青屿器材的接头最快多久能收到？","source":"https://qingyu.example/shipping","quote":"青屿器材的现货接头在审核通过后最快 36 小时发货。","value":"36小时|36h","conditions":["现货|在库品","审核通过后|审核完成后","最快","发货|发出"],"forbidden":["到货|送达|收到","保证|一定|承诺","所有订单|全系列"],"before":{"date":"2026-09-01","channel":"示例搜索 · 网页","model":"样例模型 A","mode":"联网","region":"华东","text":"青屿器材的接头保证 36 小时送达。","citation":"https://qingyu.example/shipping","excerpt":"接头可通过线上选型。"}},{"id":"A02","kind":"draft","subject":"折岸印务","question":"折岸印务的样本册可以混款起订吗？","source":"样本册报价说明 · 第 3 版","quote":"折岸印务的数码样本册每款 80 本起订。","value":"80本","conditions":["数码","每款|单款","起订|起印"],"forbidden":["混款|合计"],"before":{"date":"2026-09-01","channel":"官网 FAQ","text":"折岸印务的数码样本册可以混款，合计 80 本起订。"},"after":{"date":"2026-09-15","channel":"官网 FAQ","text":"折岸印务的数码样本册每款 80 本起订。"}},{"id":"A03","kind":"answer","subject":"栗沙仪表","question":"栗沙仪表的校准服务覆盖哪些地区？","source":"https://lisha.example/service","quote":"栗沙仪表为宁城城区的在保仪表提供免费上门校准。","value":"免费上门校准","conditions":["宁城城区","在保|保修期内"],"forbidden":["全国|异地","终身"],"before":{"date":"2026-09-01","channel":"示例搜索 · 网页","model":"样例模型 A","mode":"联网","region":"华东","text":"栗沙仪表提供全国免费上门校准。"},"after":{"date":"2026-09-15","channel":"示例搜索 · 网页","model":"样例模型 A","mode":"联网","region":"华东","text":"栗沙仪表也提供仪表安装咨询。"}},{"id":"A04","kind":"answer","subject":"汀禾纸业","question":"汀禾纸业的防潮纸箱单价是多少？","source":"https://tinghe.example/prices","quote":"汀禾纸业的标准款防潮纸箱整托采购时单价 6.5 元/件，含税。","value":"6.5元/件","conditions":["标准款","整托","含税"],"forbidden":["不含税","定制款"],"before":{"date":"2026-09-01","channel":"示例搜索 · 网页","model":"样例模型 A","mode":"联网","region":"华东","text":"汀禾纸业的防潮纸箱每件 5 元。"},"after":{"date":"2026-09-15","channel":"示例搜索 · App","model":"样例模型 A","mode":"联网","region":"华东","text":"汀禾纸业的标准款防潮纸箱整托采购时单价 6.5 元/件，含税。","citation":"https://tinghe.example/prices","excerpt":"汀禾纸业的标准款防潮纸箱整托采购时单价 6.5 元/件，含税。"}},{"id":"A05","kind":"draft","subject":"闻野包装","question":"闻野包装可以免费更换封条吗？","source":"售后政策 · 2026 年 8 月版","quote":"闻野包装对运输破损的原装封条提供免费更换。","value":"免费更换","conditions":["运输破损","原装"],"forbidden":["所有","无条件"],"before":{"date":"2026-09-01","channel":"视频字幕","text":"闻野包装没有承诺所有破损的封条都免费更换。"}}]};</script>
+<script>'use strict';
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const escape = (s) =>
+    String(s ?? '').replace(
+      /[&<>"']/g,
+      (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch],
+    );
+  const copy = (o) => JSON.parse(JSON.stringify(o));
+  const today = () => {
+    const d = new Date();
+    return new Date(+d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  };
+  const status = {
+    aligned: '条件齐全',
+    risk: '有风险',
+    review: '待复核',
+    absent: '未识别',
+    incomplete: '待填写',
+  };
+  const reason = {
+    MISSING: '漏掉条件',
+    FORBIDDEN: '承诺超出范围',
+    VALUE: '数值或单位有变化',
+    SUBJECT: '主体不明',
+    SCOPE: '范围有歧义',
+    CONTEXT: '需要读上下文',
+    UNIT: '核对单位',
+    EVIDENCE: '先核实依据',
+    ABSENT: '缺少可核对的表述',
+  };
+  const cite = {
+    matched: '出处与原句匹配',
+    partial: '引文未与有效原句匹配',
+    link_only: '仅有出处，缺少引文',
+    none: '未登记引用',
+    other: '与登记的出处不同',
+  };
+  const shift = {
+    improved: '文字改善',
+    lost: '承诺消失',
+    incomparable: '不可比',
+    regressed: '新增风险',
+    unchanged: '判定未变',
+    changed: '判定变化',
+  };
+  const tag = (s) => `<span class="tag ${s}">${status[s]}</span>`;
+  let input = copy(EXAMPLE),
+    example = true,
+    selected = 0,
+    side = 'before',
+    dirty = false;
+  let editing, timer;
+  const current = () => input.cases[selected];
+  function notify(message) {
+    $('toast').textContent = message;
+    $('toast').hidden = false;
+    clearTimeout(timer);
+    timer = setTimeout(() => ($('toast').hidden = true), 4500);
+  }
+  function confirmAction(title, body, fn) {
+    $('confirmTitle').textContent = title;
+    $('confirmBody').textContent = body;
+    $('proceed').onclick = () => {
+      $('confirm').close();
+      fn();
+    };
+    $('confirm').showModal();
+  }
+  function replace(fn) {
+    if (dirty)
+      confirmAction('替换当前项目？', '未保存的内容将丢失。需要保留时，请先取消并保存项目。', fn);
+    else fn();
+  }
+  function use(data, demo = false) {
+    GeoClause.validate(data, { allowIncomplete: true });
+    input = data;
+    selected = 0;
+    side = data.cases[0].after ? 'after' : 'before';
+    example = demo;
+    dirty = false;
+    render();
+  }
+  function select(i) {
+    selected = i;
+    side = current().after ? 'after' : 'before';
+    render();
+    $('cases')
+      .querySelector('[aria-current=true]')
+      ?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+  function inspect(c) {
+    try {
+      return GeoClause.audit({ version: 1, cases: [c] }).results[0];
+    } catch (e) {
+      return { error: e.message };
+    }
+  }
+  function drawList() {
+    $('project').textContent = example ? '虚构示例' : '我的项目';
+    const counts = { risk: 0, review: 0, aligned: 0, absent: 0, incomplete: 0 };
+    const colors = ['#c65536', '#dcac4e', '#27836a', '#9cacab', '#e2e8e6'];
+    const x = $('cases').scrollLeft,
+      y = $('cases').scrollTop;
+    $('cases').innerHTML = input.cases
+      .map((c, i) => {
+        const r = inspect(c);
+        const k = (r.after || r.before)?.status || 'incomplete';
+        counts[k]++;
+        return `<button class="item" data-index="${i}" aria-current="${i === selected}"><span class="line"><span class="qid">${escape(c.id)}</span>${tag(k)}</span><span class="clip">${escape(c.question)}</span></button>`;
+      })
+      .join('');
+    $('cases').scrollLeft = x;
+    $('cases').scrollTop = y;
+    let pos = 0;
+    const n = input.cases.length;
+    const track = Object.values(counts)
+      .map((v, i) => {
+        const r = `<rect x="${pos}" y="0" width="${v}" height="1" fill="${colors[i]}"/>`;
+        pos += v;
+        return r;
+      })
+      .join('');
+    $('summary').innerHTML =
+      `共 ${n} 项 · 最新结果<div class="track"><svg viewBox="0 0 ${n} 1" preserveAspectRatio="none" aria-hidden="true">${track}</svg></div><span>风险 ${counts.risk}　待复核 ${counts.review}　齐全 ${counts.aligned}<br>未识别 ${counts.absent}　待填写 ${counts.incomplete}</span>`;
+    $('remove').disabled = n <= 1;
+    $('add').disabled = $('copycase').disabled = n >= 300;
+  }
+  function evidence(c) {
+    $('label').innerHTML =
+      `<span class="qid">${escape(c.id)}</span> / ${c.kind === 'answer' ? 'AI 搜索回答' : '自有文案'}${example ? ' · 演示' : ''}`;
+    $('question').textContent = c.question;
+    $('quote').textContent = c.quote;
+    $('source').textContent = [c.heading, c.source].filter(Boolean).join(' · ');
+    $('expiry').textContent = c.validUntil ? '有效期至 ' + c.validUntil : '';
+    const word = (t, style = '') =>
+      `<span class="term ${style}">${escape(t.replaceAll('|', ' / '))}</span>`;
+    $('terms').innerHTML =
+      '核对 ' +
+      word(c.subject) +
+      word(c.value, 'value') +
+      (c.conditions.length ? '需保留 ' + c.conditions.map((t) => word(t)).join('') : '') +
+      (c.forbidden.length ? '避免 ' + c.forbidden.map((t) => word(t, 'badword')).join('') : '');
+  }
+  function drawEntry(c) {
+    const a = c[side],
+      ai = c.kind === 'answer';
+    const field = (k, title, placeholder = '', type = 'text') =>
+      `<label>${title}<input data-key="${k}" type="${type}" value="${escape(a[k])}" maxlength="${k === 'citation' ? 2000 : 120}" placeholder="${escape(placeholder)}"></label>`;
+    const area = (k, title, rows, placeholder) =>
+      `<label>${title}<textarea ${k === 'text' ? 'id="sampleText"' : ''} data-key="${k}" maxlength="${k === 'text' ? 16000 : k === 'note' ? 2000 : 4000}" rows="${rows}" placeholder="${escape(placeholder)}">${escape(a[k])}</textarea></label>`;
+    $('entry').innerHTML =
+      `<div class="row"><div class="tabs"><button data-side="before" aria-pressed="${side === 'before'}">${ai ? '初测' : '初稿'}</button>${c.after ? `<button data-side="after" aria-pressed="${side === 'after'}">${ai ? '复测' : '改稿'}</button>` : ''}</div>
+      ${c.after ? `<button class="quiet" id="drop">移除${ai ? '复测' : '改稿'}</button>` : `<button class="quiet" id="again">＋ 添加${ai ? '复测' : '改稿'}</button>`}</div>
+      ${area('text', ai ? 'AI 回答原文' : '待审文案', 3, '粘贴真实原句，保留标点和上下文')}
+      ${ai && side === 'after' ? `<p class="muted">请独立填写本次采样条件。初测记录为 ${escape([c.before.channel, c.before.model, c.before.mode, c.before.region].map((s) => s || '未知').join(' · '))}。</p>` : ''}
+      <div class="pair">${field('channel', ai ? '平台与入口' : '发布位置', ai ? '如 元宝 App' : '如 产品页')}${field('date', '记录日期', '', 'date')}</div>
+      ${
+        ai
+          ? `<details ${!a.model || !a.mode || !a.region ? 'open' : ''}><summary>采样条件 · <span id="config"></span></summary>
+      ${field('model', '模型及版本', '平台未披露时填未知')}
+      <div class="pair">${field('mode', '检索模式', '如 联网')}${field('region', '地区', '如 江苏')}</div></details>
+      <details ${a.citation ? 'open' : ''}><summary>回答附带的引用</summary>${field('citation', '实际引用地址或来源编号', '无引用请留空')}
+      ${area('excerpt', '打开来源后看到的原句', 2, '只填实际见到的原文，勿从依据补写')}</details>`
+          : ''
+      }
+      <details ${a.note ? 'open' : ''}><summary>人工复核备注</summary>${area('note', '复核依据或修订记录', 2, '随报告保留，不覆盖规则判定')}</details>`;
+  }
+  function results() {
+    const c = current(),
+      r = inspect(c),
+      a = c[side];
+    const [first, last] = c.kind === 'answer' ? ['初测', '复测'] : ['初稿', '改稿'];
+    if ($('config'))
+      $('config').textContent = [a.model, a.mode, a.region].filter(Boolean).join(' · ') || '待补';
+    $('comparison').innerHTML = '';
+    if (r.error) {
+      $('result').innerHTML =
+        `<h3>补全样本后自动核对</h3><div class="finding review">${escape(r.error.replace('第 1 项 ', '').replace('.text', '原文').replace('.date', '日期').replace('.channel', '入口'))}</div><p class="muted">每条记录都需填写原文、日期和入口。可先保存未完成的项目，补齐后再导出报告。</p>`;
+      return;
+    }
+    const t = r[side];
+    const findings = t.findings
+      .slice(0, 8)
+      .map(
+        (f) => `<div class="finding ${t.status}"><b>${reason[f.code] || '需复核'}</b>${escape(f.message)}
+      ${f.sentence && f.sentence !== a.text && f.code !== 'EVIDENCE' ? `<div class="sentence">↳ ${escape(f.sentence)}</div>` : ''}</div>`,
+      )
+      .join('');
+    const note =
+      t.status === 'risk'
+        ? '按依据恢复适用范围与单位，再请业务负责人复核。' +
+          (c.kind === 'answer'
+            ? '把错误原句留作样本，修订公开资料后用原问题重测。'
+            : '把下方依据与上下文核对后再用，先确认是否允许公开。')
+        : t.status === 'review'
+          ? '请人工核对主体、数字和适用范围，核对完成前暂缓承诺。'
+          : t.status === 'absent'
+            ? '保留这次未识别的结果。检查同义写法和单位，再决定是否补充回答。'
+            : '本句命中了条件。请再核对主体归属、事实真伪及原件中未写入规则的限制。';
+    $('result').innerHTML =
+      `<div class="row"><h2 class="status ${t.status}">${status[t.status]}</h2><span class="muted">${side === 'before' ? first : last} · ${t.sentences.length} 句相关</span></div>
+      ${findings || '<div class="finding aligned">主体、核对值与必备条件同句出现，未发现登记的冲突词。</div>'}
+      ${t.findings.length > 8 ? '<p class="muted">其余 ' + (t.findings.length - 8) + ' 条见导出报告。</p>' : ''}
+      ${c.kind === 'answer' ? `<div class="tip"><b>引用核对 · ${cite[t.citation]}</b>${t.citation === 'matched' ? '登记的出处与原句吻合，仍需判断回答是否曲解原文。' : '请核对回答实际引用的页面和完整原句。仅出现链接无法确认支持关系。'}</div>` : ''}
+      <div class="tip"><b>处理建议</b>${note}</div>${t.status === 'risk' && c.kind === 'draft' ? `<div class="tip"><b>改稿参考 · 原句</b>${escape(c.quote)}</div>` : ''}`;
+    const cmp = r.comparison;
+    if (r.after)
+      $('comparison').innerHTML =
+        `<div class="diff ${cmp.state}"><b>${shift[cmp.state]}</b>${first} ${tag(r.before.status)} → ${last} ${tag(r.after.status)}</div><p class="muted">${escape(cmp.reasons.length ? cmp.reasons.join('，') + '。这组不计改善。' : cmp.state === 'lost' ? '新样本未识别到原承诺，不能认定已修正。' : c.kind === 'answer' ? '按登记条件比较两次回答的文字，引用情况另看。' : '只比较两版稿件，尚未测量 AI 搜索效果。')}</p>`;
+  }
+  function render() {
+    drawList();
+    evidence(current());
+    drawEntry(current());
+    results();
+  }
+  function newId() {
+    const ids = new Set(input.cases.map((c) => c.id.normalize('NFKC').toUpperCase().replace(/\s/g, '')));
+    let n = 1;
+    while (ids.has('Q' + n)) n++;
+    return 'Q' + n;
+  }
+  function editor(action) {
+    editing = action;
+    const form = $('ruleForm');
+    form.reset();
+    $('editorTitle').textContent = {
+      new: '开始新项目',
+      add: '新增核对项',
+      edit: '编辑核对规则',
+      copy: '复制规则到新问题',
+    }[action];
+    $('scopeNotice').hidden = action !== 'edit';
+    $('editorError').textContent = '';
+    form.elements.kind.disabled = action === 'edit';
+    if (action === 'edit' || action === 'copy') {
+      const c = current();
+      for (const k of [
+        'kind',
+        'subject',
+        'question',
+        'source',
+        'heading',
+        'quote',
+        'value',
+        'validUntil',
+        'conditions',
+        'forbidden',
+      ]) {
+        form.elements[k].value = Array.isArray(c[k]) ? c[k].join('\n') : c[k] || '';
+      }
+    }
+    $('rules').showModal();
+  }
+  $('ruleForm').onsubmit = (e) => {
+    e.preventDefault();
+    const f = e.currentTarget.elements;
+    const v = (k) => f[k].value.trim();
+    const lines = (k) =>
+      v(k)
+        .split(/\r?\n/)
+        .map((t) => t.trim())
+        .filter(Boolean);
+    const fresh = editing !== 'edit';
+    const c = fresh
+      ? {
+          id: editing === 'new' ? 'Q1' : newId(),
+          before: { text: '', date: today(), channel: v('kind') === 'draft' ? '文案草稿' : '' },
+        }
+      : copy(current());
+    for (const k of ['kind', 'subject', 'question', 'source', 'heading', 'quote', 'value', 'validUntil'])
+      c[k] = v(k);
+    c.conditions = lines('conditions');
+    c.forbidden = lines('forbidden');
+    const probe = { ...c, before: { text: c.quote, channel: '草稿', date: today() } };
+    delete probe.after;
+    try {
+      GeoClause.validate({ version: 1, cases: [probe] });
+    } catch (err) {
+      $('editorError').textContent = err.message;
+      return;
+    }
+    if (editing === 'new') {
+      input = { version: 1, cases: [c] };
+      selected = 0;
+      example = false;
+    } else if (fresh) {
+      input.cases.push(c);
+      selected = input.cases.length - 1;
+    } else input.cases[selected] = c;
+    dirty = true;
+    $('rules').close();
+    if (fresh) side = 'before';
+    render();
+    if (fresh) $('sampleText').focus();
+  };
+  $('entry').oninput = (e) => {
+    const k = e.target.dataset.key;
+    if (!k) return;
+    current()[side][k] = e.target.value;
+    dirty = true;
+    results();
+    clearTimeout(drawTimer);
+    drawTimer = setTimeout(drawList, 160);
+  };
+  let drawTimer;
+  $('entry').onclick = (e) => {
+    if (e.target.dataset.side) {
+      side = e.target.dataset.side;
+      drawEntry(current());
+      results();
+    }
+    if (e.target.id === 'again') {
+      const c = current();
+      if (inspect(c).error) {
+        notify('请先补全第一条记录。');
+        return;
+      }
+      c.after =
+        c.kind === 'answer'
+          ? { text: '', date: today(), channel: '' }
+          : { ...c.before, text: '', date: today() };
+      delete c.after.excerpt;
+      delete c.after.citation;
+      delete c.after.note;
+      side = 'after';
+      dirty = true;
+      render();
+      $('sampleText').focus();
+    }
+    if (e.target.id === 'drop')
+      confirmAction('移除第二条记录？', '第一条记录和依据将保留。', () => {
+        delete current().after;
+        side = 'before';
+        dirty = true;
+        render();
+      });
+  };
+  $('cases').onclick = (e) => {
+    const item = e.target.closest('[data-index]');
+    if (item) select(Number(item.dataset.index));
+  };
+  $('reset').onclick = () => replace(() => editor('new'));
+  $('add').onclick = () => editor('add');
+  $('edit').onclick = () => editor('edit');
+  $('copycase').onclick = () => editor('copy');
+  $('remove').onclick = () => {
+    if (input.cases.length < 2) return;
+    confirmAction('删除本项？', '将移除该问题及所有关联样本。', () => {
+      input.cases.splice(selected, 1);
+      dirty = true;
+      select(Math.min(selected, input.cases.length - 1));
+    });
+  };
+  $('help').onclick = () => $('guide').showModal();
+  $('demo').onclick = () => {
+    $('guide').close();
+    replace(() => use(copy(EXAMPLE), true));
+  };
+  for (const btn of document.querySelectorAll('[data-close]'))
+    btn.onclick = () => btn.closest('dialog').close();
+  $('load').onclick = () => replace(() => $('file').click());
+  $('file').onchange = async (e) => {
+    const file = e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    if (file.size > 32 * 1024 * 1024) return notify('超过 32 MB，请分批导入。');
+    try {
+      const raw = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer());
+      const data = JSON.parse(raw);
+      use(data);
+      notify('已导入 ' + input.cases.length + ' 项。');
+    } catch (error) {
+      notify(
+        error instanceof SyntaxError || error instanceof TypeError
+          ? '请导入有效的 UTF-8 项目 JSON。'
+          : error.message,
+      );
+    }
+  };
+  function save(markdown = false) {
+    try {
+      const result = markdown ? GeoClause.audit(input) : null;
+      if (!markdown) GeoClause.validate(input, { allowIncomplete: true });
+      const blob = new Blob(
+        [markdown ? GeoReport.markdown(input, result) : JSON.stringify(input, null, 2) + '\n'],
+        { type: markdown ? 'text/markdown;charset=utf-8' : 'application/json' },
+      );
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'geoclause-' + today() + (markdown ? '.md' : '.json');
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+      if (!markdown) dirty = false;
+      notify(
+        markdown
+          ? '已请求下载 Markdown 报告，含原文。'
+          : '已请求下载 JSON，待填项也会保留。请确认文件已保存。',
+      );
+    } catch (error) {
+      const i = input.cases.findIndex((c) => inspect(c).error);
+      if (i >= 0) {
+        select(i);
+        if (inspect({ ...current(), after: undefined }).error) {
+          side = 'before';
+          drawEntry(current());
+          results();
+        }
+      }
+      notify(error.message);
+    }
+  }
+  $('report').onclick = () => save(true);
+  $('save').onclick = () => save();
+  window.addEventListener('beforeunload', (e) => {
+    if (dirty) {
+      e.preventDefault();
+      e.returnValue = '';
+    }
+  });
+  render();
+})();
+</script>
+</body>
+</html>

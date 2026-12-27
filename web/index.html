@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>GeoClause · 承诺核对台</title>
+<style>/* STYLES */</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#153e36"/><path d="M14 8H8v18h6m6-18h6v18h-6" fill="none" stroke="#edffeb" stroke-width="2.1"/><path d="m12 17 4 4 7-9" fill="none" stroke="#a6e7a6" stroke-width="2.5"/></svg>GeoClause <span>承诺核对台</span></div>
+  <div class="tools">
+    <button id="help">使用说明</button><button id="load">导入 JSON</button><button id="save">保存项目</button><button id="report" class="primary">导出报告 ↓</button>
+    <input hidden type="file" id="file" accept=".json,application/json">
+  </div>
+</div></header>
+<main>
+  <aside>
+    <div class="railHead"><h2 id="project">虚构示例</h2><button id="reset" class="quiet">新建项目</button></div>
+    <div id="summary"></div>
+    <div class="row"><h3>核对清单</h3><button id="add" class="quiet">＋ 新增</button></div>
+    <nav id="cases" aria-label="问题列表"></nav>
+    <div class="privacy"><b>●&ensp;仅在本页处理</b><br>关页前请保存 JSON。项目和报告都含原文，转发前请脱敏。</div>
+  </aside>
+  <section class="desk">
+    <div class="row flags"><div id="label"></div><div><button id="edit" class="textbtn">编辑规则</button><button id="copycase" class="textbtn">复制</button><button id="remove" class="textbtn">删除</button></div></div>
+    <h1 id="question"></h1>
+    <section class="evidence">
+      <div class="row"><h3>核准依据</h3><span id="expiry"></span></div>
+      <blockquote id="quote"></blockquote>
+      <div id="source"></div>
+      <div id="terms"></div>
+    </section>
+    <section class="workspace">
+      <div class="panel" id="entry"></div>
+      <div class="panel verdict" aria-live="polite" id="result"></div>
+    </section>
+    <div id="comparison"></div>
+    <footer>仅按已填规则核对文字。请核实原件、实际主体和发布权限。工具不会访问引文网址或调用模型。</footer>
+  </section>
+</main>
+<dialog id="rules">
+  <form id="ruleForm">
+    <div class="row"><h2 id="editorTitle">编辑核对规则</h2><button type="button" class="textbtn" data-close>取消</button></div>
+    <p class="muted">一题核对一条承诺。原件有多种适用场景时，请拆成多项。</p>
+    <div class="pair"><label>核对对象<select name="kind"><option value="draft">自有文案</option><option value="answer">AI 搜索回答</option></select></label>
+    <label>主体名称或型号<input required maxlength="160" name="subject" placeholder="青屿器材"></label></div>
+    <label>采购问题<input required maxlength="1000" name="question" placeholder="现货接头多久能发出？"></label>
+    <label>资料标题（主体仅在标题中时填写）<input name="heading" maxlength="400" placeholder="原文的标题或表头，勿自行补写"></label>
+    <label>依据原句<textarea name="quote" required rows="2" maxlength="4000" placeholder="请粘贴一条含条件的完整原话"></textarea></label>
+    <div class="pair"><label>依据地址或文档版本<input required name="source" maxlength="2000" placeholder="核准报价单 · 第 2 版"></label><label>有效期至（可留空）<input type="date" name="validUntil"></label></div>
+    <label>核对值<input name="value" required maxlength="160" placeholder="36小时|36h"></label>
+    <div class="pair"><label>必备条件（每行一组）<textarea name="conditions" rows="4" placeholder="现货|在库品&#10;最快&#10;发货|发出"></textarea></label>
+    <label>冲突词（每行一组）<textarea name="forbidden" rows="4" placeholder="到货|送达&#10;保证"></textarea></label></div>
+    <p class="muted">同义写法用 | 分隔。条件必须与主体和核对值出现在同一句。冲突词命中任一组就会提示风险。仅填写已确认的等价写法。</p>
+    <p class="warning" id="scopeNotice">更改规则将用新条件重新检查这道题的全部样本。需要保留历史口径时，请先保存原项目。</p>
+    <div id="editorError" role="alert"></div>
+    <div class="row end"><button type="submit" class="primary">应用规则</button></div>
+  </form>
+</dialog>
+<dialog id="guide">
+  <div class="row"><h2>三步核对一条承诺</h2><button data-close>关闭</button></div>
+  <h3>1　从原件提取规则</h3>
+  <p>点击「新建项目」。填写一个采购问题，例如“现货多久发出？”。选一条已批准的原话，填写主体、核对值和每个不能丢的条件。把“送达”列入“发货”的冲突词。核对值也可以是“免费更换”这样的文字。</p>
+  <h3>2　粘贴原文，保留引文</h3>
+  <p>把文案或回答原样贴入初测。AI 搜索另填实际入口、模型、模式、地区和实际引用的资料原句。引文与登记依据相符，也可能被回答曲解。网址不会被打开。</p>
+  <h3>3　改稿后复测</h3>
+  <p>添加复测，粘贴新稿或同题新回答。入口变化、模型未知等情况会单列。只有可比样本从风险变成条件齐全，才算文字改善。提及消失会单列。</p>
+  <h3>如何解读结果</h3>
+  <p>条件齐全只代表命中规则。转述、疑问、否定、多对象、单位换算都可能误判。未识别到承诺时，请检查别名和单位。没有可核实的来源时，先补材料。搜索效果与询盘需另行测量。</p>
+  <p>按「保存项目」下载可再次导入的 JSON，或导出 Markdown 报告。只在本页内存里处理，刷新会丢弃尚未保存的内容。</p>
+  <button id="demo">重新载入虚构示例</button>
+</dialog>
+<dialog id="confirm"><h2 id="confirmTitle"></h2><p id="confirmBody"></p><div class="row end"><button data-close>取消</button><button id="proceed" class="primary">继续</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>需要启用 JavaScript 才能在本机运行核对。</noscript>
+<script>/* CORE */</script>
+<script>/* REPORT */</script>
+<script>const EXAMPLE = /* DEMO */;</script>
+<script>/* APP */</script>
+</body>
+</html>

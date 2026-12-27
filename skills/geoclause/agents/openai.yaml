@@ -1,0 +1,4 @@
+interface:
+  display_name: "GeoClause 承诺核对"
+  short_description: "核对中文采购文案与 AI 搜索回答中的交期、价格和承诺条件"
+  default_prompt: "用 $geoclause 对照资料核查这些回答，指出丢失的条件和待复核的引文。"

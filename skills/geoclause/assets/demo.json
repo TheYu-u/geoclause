@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "A01",
+      "kind": "answer",
+      "subject": "青屿器材",
+      "question": "青屿器材的接头最快多久能收到？",
+      "source": "https://qingyu.example/shipping",
+      "quote": "青屿器材的现货接头在审核通过后最快 36 小时发货。",
+      "value": "36小时|36h",
+      "conditions": [
+        "现货|在库品",
+        "审核通过后|审核完成后",
+        "最快",
+        "发货|发出"
+      ],
+      "forbidden": [
+        "到货|送达|收到",
+        "保证|一定|承诺",
+        "所有订单|全系列"
+      ],
+      "before": {
+        "date": "2026-09-01",
+        "channel": "示例搜索 · 网页",
+        "model": "样例模型 A",
+        "mode": "联网",
+        "region": "华东",
+        "text": "青屿器材的接头保证 36 小时送达。",
+        "citation": "https://qingyu.example/shipping",
+        "excerpt": "接头可通过线上选型。"
+      }
+    },
+    {
+      "id": "A02",
+      "kind": "draft",
+      "subject": "折岸印务",
+      "question": "折岸印务的样本册可以混款起订吗？",
+      "source": "样本册报价说明 · 第 3 版",
+      "quote": "折岸印务的数码样本册每款 80 本起订。",
+      "value": "80本",
+      "conditions": [
+        "数码",
+        "每款|单款",
+        "起订|起印"
+      ],
+      "forbidden": [
+        "混款|合计"
+      ],
+      "before": {
+        "date": "2026-09-01",
+        "channel": "官网 FAQ",
+        "text": "折岸印务的数码样本册可以混款，合计 80 本起订。"
+      },
+      "after": {
+        "date": "2026-09-15",
+        "channel": "官网 FAQ",
+        "text": "折岸印务的数码样本册每款 80 本起订。"
+      }
+    },
+    {
+      "id": "A03",
+      "kind": "answer",
+      "subject": "栗沙仪表",
+      "question": "栗沙仪表的校准服务覆盖哪些地区？",
+      "source": "https://lisha.example/service",
+      "quote": "栗沙仪表为宁城城区的在保仪表提供免费上门校准。",
+      "value": "免费上门校准",
+      "conditions": [
+        "宁城城区",
+        "在保|保修期内"
+      ],
+      "forbidden": [
+        "全国|异地",
+        "终身"
+      ],
+      "before": {
+        "date": "2026-09-01",
+        "channel": "示例搜索 · 网页",
+        "model": "样例模型 A",
+        "mode": "联网",
+        "region": "华东",
+        "text": "栗沙仪表提供全国免费上门校准。"
+      },
+      "after": {
+        "date": "2026-09-15",
+        "channel": "示例搜索 · 网页",
+        "model": "样例模型 A",
+        "mode": "联网",
+        "region": "华东",
+        "text": "栗沙仪表也提供仪表安装咨询。"
+      }
+    },
+    {
+      "id": "A04",
+      "kind": "answer",
+      "subject": "汀禾纸业",
+      "question": "汀禾纸业的防潮纸箱单价是多少？",
+      "source": "https://tinghe.example/prices",
+      "quote": "汀禾纸业的标准款防潮纸箱整托采购时单价 6.5 元/件，含税。",
+      "value": "6.5元/件",
+      "conditions": [
+        "标准款",
+        "整托",
+        "含税"
+      ],
+      "forbidden": [
+        "不含税",
+        "定制款"
+      ],
+      "before": {
+        "date": "2026-09-01",
+        "channel": "示例搜索 · 网页",
+        "model": "样例模型 A",
+        "mode": "联网",
+        "region": "华东",
+        "text": "汀禾纸业的防潮纸箱每件 5 元。"
+      },
+      "after": {
+        "date": "2026-09-15",
+        "channel": "示例搜索 · App",
+        "model": "样例模型 A",
+        "mode": "联网",
+        "region": "华东",
+        "text": "汀禾纸业的标准款防潮纸箱整托采购时单价 6.5 元/件，含税。",
+        "citation": "https://tinghe.example/prices",
+        "excerpt": "汀禾纸业的标准款防潮纸箱整托采购时单价 6.5 元/件，含税。"
+      }
+    },
+    {
+      "id": "A05",
+      "kind": "draft",
+      "subject": "闻野包装",
+      "question": "闻野包装可以免费更换封条吗？",
+      "source": "售后政策 · 2026 年 8 月版",
+      "quote": "闻野包装对运输破损的原装封条提供免费更换。",
+      "value": "免费更换",
+      "conditions": [
+        "运输破损",
+        "原装"
+      ],
+      "forbidden": [
+        "所有",
+        "无条件"
+      ],
+      "before": {
+        "date": "2026-09-01",
+        "channel": "视频字幕",
+        "text": "闻野包装没有承诺所有破损的封条都免费更换。"
+      }
+    }
+  ]
+}

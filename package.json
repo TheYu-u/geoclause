@@ -1,0 +1,19 @@
+{
+  "name": "geoclause",
+  "version": "0.1.0",
+  "description": "Offline Chinese B2B claim checks for AI search answers and drafts.",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TheYu-u/geoclause.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node --test",
+    "demo": "node skills/geoclause/scripts/cli.cjs skills/geoclause/assets/demo.json"
+  }
+}
