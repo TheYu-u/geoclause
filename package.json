@@ -1,6 +1,6 @@
 {
   "name": "geoclause",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Offline Chinese B2B claim checks for AI search answers and drafts.",
   "private": true,
   "license": "MIT",
