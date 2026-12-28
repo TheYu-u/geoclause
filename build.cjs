@@ -17,6 +17,9 @@ const html = read('web/index.html').replace(
   /\/\* (STYLES|CORE|REPORT|DEMO|APP) \*\//g,
   (_, key) => parts[key],
 );
-mkdirSync(join(__dirname, 'dist'), { recursive: true });
-writeFileSync(join(__dirname, 'dist', 'GeoClause.html'), html);
-console.log('dist/GeoClause.html');
+module.exports = { html };
+if (require.main === module) {
+  mkdirSync(join(__dirname, 'dist'), { recursive: true });
+  writeFileSync(join(__dirname, 'dist', 'GeoClause.html'), html);
+  console.log('dist/GeoClause.html');
+}

@@ -1,27 +1,48 @@
 # GeoClause · 承诺核对台
 
-**AI 说“保证 36 小时送达”，原文说的是“审核通过后最快 36 小时发货”。**
+**AI 说“保证 36 小时送达”，核准的原话是“审核通过后最快 36 小时发货”。**
 
-GeoClause 帮中文 B2B 团队在发稿前、检查 AI 搜索回答时，把交期、报价、起订量和服务范围与原始依据逐句对照。它会指出缺了哪个条件，单独核对引文，并记录改稿或同题复测结果。
+GeoClause 帮中文 B2B 团队找出这种走样。登记一条核准过的原话，粘贴文案或 AI 搜索回答，就能逐条看到哪个条件丢了、哪个数值变了、多了哪些不该有的承诺。
 
-[下载单文件 HTML](https://github.com/TheYu-u/geoclause/releases/latest/download/GeoClause.html) · [下载 Agent Skill](https://github.com/TheYu-u/geoclause/releases/latest/download/geoclause-skill.zip) · [样本格式](skills/geoclause/references/format.md) · [如何验证](docs/evaluation.md)
+[**下载单文件网页**](https://github.com/TheYu-u/geoclause/releases/latest/download/GeoClause.html) · [下载 Agent Skill](https://github.com/TheYu-u/geoclause/releases/latest/download/geoclause-skill.zip) · [样本格式](skills/geoclause/references/format.md) · [如何验证](docs/evaluation.md) · [English](#english)
 
-| 一个虚构的采购问题 | 青屿器材的接头最快多久能收到？ |
-| --- | --- |
-| 核准原话 | 青屿器材的**现货**接头在**审核通过后**，**最快** 36 小时**发货**。 |
-| 待查回答 | 青屿器材的接头**保证** 36 小时**送达**。 |
-| 检查结果 | 漏了现货、审核起算点和最快。把发货改成送达，又加了保证。 |
-| 建议给采购方的答复 | 现货接头在审核通过后最快 36 小时发货。现有资料未给出到货时间，请另行确认运输安排。 |
+用浏览器打开就能用。不用安装，不需要 API Key，不联网，也不自动保存。
 
-## 第一次使用
+![核对台界面。左侧是核准原话，右侧是 AI 回答，下方逐条列出漏掉的四个条件和两处冲突说法](docs/images/check.png)
 
-下载 HTML 后直接用浏览器打开，也可以从本仓库打开 [dist/GeoClause.html](dist/GeoClause.html)。不需要安装 Python、Node、插件或 API Key。页面不发送数据，不读账号，不自动保存。
+## 它会怎么判
 
-1. 先看虚构示例。选 A01 查看承诺扩大，A02 查看两版文案，A03 查看承诺消失，A04 查看入口变化，A05 查看否定句。
-2. 点击 **新建项目**。选自有文案或 AI 搜索回答，用一条原话和出处定义规则。把“审核通过后”这样的起算条件写完整。每行一组必备条件，同义写法可用 `|` 分隔。
-3. 粘贴实际文字。若是 AI 回答，另填它真正引用的出处和打开来源后看到的原句。即使引文匹配，回答也可能曲解原文。页面不会自行访问链接。
-4. 用 **人工复核备注** 保留判断。用 **添加改稿** 比较自有稿，用 **添加复测** 记录同题新回答。有复测时请重新填写入口、模型、模式和地区。
-5. **保存项目** 下载 JSON，未填完的样本也能保存。补齐后可 **导出报告**。两种文件都含原文，发送前请脱敏。
+打开网页就能看到下面五个虚构示例，可以直接改文字试。
+
+| 示例 | 原话 | 待查文字 | 判定 |
+| --- | --- | --- | --- |
+| A01 交期 | 现货在审核通过后最快 36 小时发货 | 保证 36 小时送达 | **有风险**，漏了四个条件，多了“保证”和“送达” |
+| A02 起订量 | 数码样本册每款 80 本起订 | 可以混款，合计 80 本起订 | **有风险**，改稿补回“每款”后**条件对齐** |
+| A03 服务范围 | 宁城城区的在保仪表免费上门校准 | 全国免费上门校准 | **有风险**，复测没再提到，记为**未识别**，不算改好 |
+| A04 价格 | 标准款整托采购 6.5 元/件，含税 | 每件 5 元 | **待复核**，复测换了入口，标为**不可比** |
+| A05 售后 | 运输破损的原装封条免费更换 | 没有承诺所有破损的封条都免费更换 | **待复核**，否定句交给人判断 |
+
+拿不准的句子会转人工。AI 回答的引文单独核对，因为引文抄对了，回答仍可能曲解原文。
+
+## 三步用起来
+
+### 1. 登记一条核准过的原话
+
+点击 **核对我的内容**。粘贴原句，选中几个字，设为主体、核对值或条件。页面会列出可能要登记的词，由你逐个确认，并当场检查规则和原句是否对得上。同义写法用 `|` 分隔。
+
+<img src="docs/images/rule.png" width="620" alt="规则编辑窗口。在原句中选中“最快”，可设为主体、核对值或条件，下方是待确认的建议词">
+
+### 2. 粘贴待核对的文字
+
+粘贴后立即显示判定。AI 回答还要记录平台入口、日期、模型、检索模式和地区，并抄下它实际引用的出处与原句。没有显示的信息填“未知”。
+
+### 3. 改完再比一次
+
+自有文案添加改稿，AI 回答用同一个问题重测后添加复测。采样条件不一致时会标为不可比，不计改善。
+
+![初稿与改稿对照。初稿漏掉“每款”并出现“混款”“合计”，改稿全部保留](docs/images/compare.png)
+
+**复制核对结论** 可以把单条结果发给同事，**导出报告** 得到全部结果的 Markdown。**保存项目** 得到 JSON，没填完也能保存，下次导入或拖进页面继续。这些内容都含原文，发送前请脱敏。
 
 ## 命令行和 Agent Skill
 
@@ -43,21 +64,26 @@ node skills/geoclause/scripts/cli.cjs skills/geoclause/assets/demo.json --strict
 
 ## 适用边界
 
-- 以人工登记的事实为准。只做中文句内词组、条件、同类单位、冲突词及引文比对。工具不会证明文件真实、产品合格或文案已取得发布授权。
-- “条件齐全”表示命中所填规则。隐含前提、跨句指代、单位换算、多主体和否定均可能误判。原文需合并多个脚注时先做人工核实。没有识别到目标承诺也不能当作修好。
-- 自有稿和 AI 实答分开统计。改稿前后不能推断收录率、排名、推荐意愿或新增询盘。这里只处理你提供的快照，没有代问模型、登录平台或群发服务。
+- **只核对文字，不核实事实。** 工具以你登记的原话为准，不会证明文件真实、产品合格或文案已获准发布。
+- **“条件对齐”只表示命中所填规则。** 隐含前提、跨句指代、单位换算、多主体和否定都可能误判。
+- **“未识别”不等于已修好。** 汉字数字（如“三十六小时”）和没登记的单位目前认不出来，需要人工看。
+- **不测量搜索效果。** 改稿前后的差异不能推断收录、排名、推荐意愿或询盘。工具不会代问模型、登录平台或群发内容。
 
-## 开发和复核
+## 开发和反馈
 
 ```sh
 node --test
 node build.cjs
 ```
 
-网页从 `web/`、示例 JSON 与技能脚本打包。修改后重新生成单文件。欢迎用**虚构、可公开**的最小例子提交误报和漏报，附预期判定与理由。请勿附上真实客户、合同、聊天记录或私有链接。
+网页由 `web/`、示例 JSON 和技能脚本打包成 [dist/GeoClause.html](dist/GeoClause.html)。改完源码请重新构建，否则测试不会通过。
+
+欢迎提交误报和漏报。请用**虚构、可公开**的最小例子，写明预期判定与理由。不要附上真实客户、合同、聊天记录或私有链接。
 
 ## English
 
-GeoClause is a local, rule-based reviewer for Chinese B2B claims in marketing drafts and AI search answers. Register one approved statement, its qualifiers and conflicting phrases. Paste a sample and, optionally, a matched retest. Review missing terms, changed numbers, source excerpts and inconclusive cases separately. The single-file app runs offline. The CLI and agent skill share the same engine. All included examples are synthetic.
+GeoClause is an offline, rule-based reviewer for Chinese B2B claims in marketing drafts and AI search answers. Register one approved sentence, mark the terms that must survive, and paste the text to check. It shows which conditions were dropped, which numbers changed and which promises were added, then compares a rewrite or a matched retest. Negations, comparisons and unclear subjects go to a person instead of being cleared.
+
+The browser app is a single HTML file with no network access. The CLI (Node.js 20+, no dependencies) and the agent skill share the same engine. All included examples are synthetic.
 
 [MIT License](LICENSE)

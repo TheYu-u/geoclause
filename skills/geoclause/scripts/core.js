@@ -13,7 +13,9 @@
       .replace(/(\d),(?=\d{3}(?!\d))/g, '$1')
       .replace(/[\s\u200B-\u200D\uFEFF]/gu, '')
       .replace(/(?<![a-z\d.])\d+\.\d+(?=[\u4e00-\u9fff%°])/g, (n) => n.replace(/\.?0+$/, ''));
-  const variants = (s) => s.split('|').map((t) => clean(t));
+  // Chinese IMEs type a full-width bar. Treat it as the same separator.
+  const variants = (s) => s.split(/[|｜]/).map((t) => clean(t));
+  const primary = (s) => s.split(/[|｜]/)[0];
   const split = (s) =>
     s
       .split(/(?<=[。！？!?；;])|(?<=\.)(?=\s)|[\r\n]+/u)
@@ -24,6 +26,7 @@
     /^(?:未知|未披露|未记录|未提供|未公开|未标注|不详|不明|无|默认未知|待确认|待查|待定|未知版本|无来源|无资料|暂无来源|暂无数据|未知模型|未知地区|无数据|未显示|未说明|不清楚|待核实|未填写|平台未披露|平台未公开|unknown|none|tbd|n\/a|null|\?|-+)$/i.test(
       s.trim(),
     );
+  const LINK = /https?:\/\/[^\s，。！？；]+/gi;
   const required = (ok, msg) => {
     if (!ok) throw new Error(msg);
   };
@@ -115,7 +118,7 @@
   }
 
   // 8天 must not match 18天 or 0.8天. ABC must not match ABC-Pro.
-  function contains(s, t) {
+  function* find(s, t) {
     let at = -1;
     while ((at = s.indexOf(t, at + 1)) >= 0) {
       const prev = s[at - 1] || '',
@@ -132,10 +135,10 @@
       if (/^[a-z]/.test(t) && /[a-z0-9_-]/.test(prev)) continue;
       if (/[a-z]/.test(t) && /\d$/.test(t) && /[a-z_+-]/.test(next)) continue;
       if (/[a-z]$/.test(t) && /[a-z0-9_+-]/.test(next)) continue;
-      return true;
+      yield at;
     }
-    return false;
   }
+  const contains = (s, t) => !find(s, t).next().done;
   const has = (s, group) => variants(group).some((t) => contains(s, t));
   const missing = (s, c) => c.conditions.filter((t) => !has(s, t));
   const forbidden = (s, c) => c.forbidden.filter((t) => has(s, t));
@@ -200,7 +203,8 @@
       const q = quantity(v);
       if (q) for (const u of families.find((a) => a.includes(q.unit)) || [q.unit]) units.add(u);
     }
-    const found = [];
+    const found = [],
+      spots = [];
     if (units.size) {
       const list = [...units].sort((a, b) => b.length - a.length);
       for (const m of s.matchAll(/\d+(?:\.\d+)?/g)) {
@@ -208,10 +212,13 @@
         const u = list.find(
           (u) => rest.startsWith(u) && !(/[a-z]$/.test(u) && /[a-z]/.test(rest[u.length] || '')),
         );
-        if (u) found.push(m[0] + u);
+        if (u) {
+          found.push(m[0] + u);
+          spots.push(m.index);
+        }
       }
     }
-    return { found, different: found.filter((v) => !allowed.includes(v)) };
+    return { found, spots, different: found.filter((v) => !allowed.includes(v)) };
   }
   function ambiguous(s) {
     return /(?:没有|没法|未曾|不属|难以|未能|未确认|未证实|未保证|未提供|未获|存疑|不确定|误解|不正确|不实|不保证|不承诺|无法|不能|并非|不是|不含|不适用|不一定|不支持|不可|不提供|不可以|不满足|不具备|不给|不保修|不允许|不享|不具|不免费|不符合|不受理|不给予|不采用|不建议|不要|不代表|不等于|未必|否认|尚未|网传|据说|听说|谣言|传言|不属实|不准确|错误|是否|能否|吗[?。]?$|[?]|反例|澄清|误传|未经|暂无|尚无|并不|非现货|不在库|不发货|不享受|不予|不包括|未承诺)/u.test(
@@ -328,7 +335,7 @@
       risk = false;
     if (blocked) add('EVIDENCE', blocked, c.quote);
     for (const sentence of split(sample.text)) {
-      const s = clean(sentence.replace(/https?:\/\/[^\s，。！？；]+/gi, ''));
+      const s = clean(sentence.replace(LINK, ''));
       const match = has(s, c.value);
       const subject = has(s, c.subject);
       const bad = forbidden(s, c);
@@ -377,7 +384,7 @@
         add(
           'VALUE',
           '核对值应为「' +
-            c.value.split('|')[0] +
+            primary(c.value) +
             '」，本句出现「' +
             numbers.different.join('、') +
             '」。',
@@ -396,7 +403,7 @@
       }
       if (match && gaps.length) {
         risk = true;
-        add('MISSING', '本句缺少「' + gaps.map((t) => t.split('|')[0]).join('、') + '」。', sentence);
+        add('MISSING', '本句缺少「' + gaps.map(primary).join('、') + '」。', sentence);
       }
       if (match && numbers.different.length) {
         review = true;
@@ -472,5 +479,76 @@
     });
     return { version: 1, summary, results };
   }
-  return Object.freeze({ audit, validate });
+
+  // Normalised text with the source range of every remaining character.
+  function project(raw) {
+    const links = [...raw.matchAll(LINK)].map((m) => [m.index, m.index + m[0].length]);
+    let list = [],
+      at = 0;
+    for (const ch of raw) {
+      const start = at;
+      at += ch.length;
+      if (links.some(([a, b]) => start >= a && start < b)) continue;
+      for (const unit of ch.normalize('NFKC').toLowerCase().split('')) list.push([unit, start, at]);
+    }
+    const text = () => list.map((x) => x[0]).join('');
+    const drop = (pattern, range) => {
+      const gone = new Set();
+      for (const m of text().matchAll(pattern)) {
+        const [from, to] = range(m);
+        for (let i = from; i < to; i++) gone.add(i);
+      }
+      list = list.filter((_, i) => !gone.has(i));
+    };
+    drop(/(\d),(?=\d{3}(?!\d))/g, (m) => [m.index + 1, m.index + 2]);
+    drop(/[\s\u200B-\u200D\uFEFF]/gu, (m) => [m.index, m.index + m[0].length]);
+    drop(/(?<![a-z\d.])\d+\.\d+(?=[\u4e00-\u9fff%°])/g, (m) => {
+      const end = m.index + m[0].length;
+      return [end - (/\.?0+$/.exec(m[0])?.[0].length || 0), end];
+    });
+    // Rare combining sequences may not map one to one. Report no positions then.
+    return text() === clean(raw.replace(LINK, '')) ? list : null;
+  }
+
+  // Shows which registered words literally occur, and where. It explains a verdict
+  // and never decides one. Incomplete rules are accepted so an editor can preview.
+  function trace(c, text) {
+    const terms = (group) => (group ? variants(group).filter(Boolean) : []);
+    const words = (s, group) => terms(group).filter((t) => contains(s, t));
+    const roles = [
+      ['subject', [c.subject]],
+      ['value', [c.value]],
+      ['condition', c.conditions || []],
+      ['forbidden', c.forbidden || []],
+    ];
+    let cursor = 0;
+    return split(text).map((sentence) => {
+      const start = text.indexOf(sentence, cursor);
+      cursor = start + sentence.length;
+      const s = clean(sentence.replace(LINK, ''));
+      const numbers = checkNumbers(s, { value: c.value || '' });
+      const map = project(sentence);
+      const marks = [];
+      const mark = (role, from, size) =>
+        map && marks.push({ role, start: start + map[from][1], end: start + map[from + size - 1][2] });
+      for (const [role, groups] of roles)
+        for (const group of groups)
+          for (const t of terms(group)) for (const at of find(s, t)) mark(role, at, t.length);
+      numbers.found.forEach((v, i) => {
+        if (numbers.different.includes(v)) mark('different', numbers.spots[i], v.length);
+      });
+      return {
+        sentence,
+        start,
+        end: cursor,
+        subject: words(s, c.subject).length > 0,
+        value: words(s, c.value).length > 0,
+        different: numbers.different,
+        conditions: (c.conditions || []).map((t) => words(s, t).length > 0),
+        forbidden: (c.forbidden || []).map((t) => words(s, t)),
+        marks,
+      };
+    });
+  }
+  return Object.freeze({ audit, validate, trace });
 });

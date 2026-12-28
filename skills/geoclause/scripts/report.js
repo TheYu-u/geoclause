@@ -55,7 +55,7 @@
   }
 
   function choices(value) {
-    const options = value.split('|').map((term) => safe(term.trim()));
+    const options = value.split(/[|｜]/).map((term) => safe(term.trim()));
     return options.length === 1 ? options[0] : '（' + options.join('或') + '）';
   }
 
@@ -236,5 +236,5 @@
     return lines.join('\n');
   }
 
-  return { markdown };
+  return { markdown, safe, statuses, citations };
 });

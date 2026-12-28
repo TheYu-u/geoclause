@@ -13,22 +13,32 @@
 }
 :root {
   color-scheme: light;
-  --ink: #1a3330;
-  --sub: #526865;
-  --paper: #f7f8f5;
-  --line: #d8e0db;
+  --ink: #17302b;
+  --sub: #566b66;
+  --desk: #edf1ee;
+  --paper: #ffffff;
+  --line: #d5deda;
+  --hair: #e6ebe8;
   --pine: #116554;
-  --sea: #164a40;
-  --light: #e6f3eb;
-  --warn: #a6331f;
-  --amber: #865704;
+  --deep: #153e36;
+  --risk: #b0301a;
+  --risk-tint: #fbdcd3;
+  --ok: #14684f;
+  --ok-tint: #dcf0e4;
+  --ask: #835000;
+  --ask-tint: #fdeec9;
+  --calm: #53656e;
+  --calm-tint: #e6ecee;
+  --value-tint: #92d3b1;
+  --term-tint: #cfebda;
+  --subject-tint: #cfe0f4;
   font:
     15px/1.65 'PingFang SC',
     'Microsoft YaHei',
     system-ui,
     sans-serif;
   color: var(--ink);
-  background: var(--paper);
+  background: var(--desk);
 }
 body {
   margin: 0;
@@ -37,751 +47,1111 @@ h1,
 h2,
 h3,
 p,
-blockquote {
+blockquote,
+dl,
+dd,
+fieldset {
   margin: 0;
+  padding: 0;
+  border: 0;
 }
 h1 {
-  font-size: clamp(24px, 2.25vw, 34px);
+  font-size: clamp(22px, 1.9vw, 28px);
   line-height: 1.4;
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  margin: 9px 0 23px;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 h2 {
-  font-size: 19px;
+  font-size: 15px;
 }
 h3 {
   font-size: 15px;
 }
+.muted {
+  color: var(--sub);
+  font-size: 13px;
+}
+
+/* Controls */
 button,
 input,
-textarea,
-select {
+textarea {
   font: inherit;
   color: inherit;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: white;
+  border-radius: 7px;
+  background: var(--paper);
   max-width: 100%;
 }
 button {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
   font-size: 14px;
-  font-weight: 550;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 6px 13px;
   cursor: pointer;
-  padding: 7px 14px;
-  gap: 7px;
-  line-height: 1.6;
+  white-space: nowrap;
 }
 button:hover {
-  background: #eff4f1;
-  border-color: #a4bdb1;
+  border-color: #9db5ab;
+  background: #f3f7f4;
 }
 button:disabled {
   opacity: 0.45;
   cursor: default;
 }
 button.primary {
-  background: var(--sea);
-  border-color: var(--sea);
-  color: white;
+  background: var(--deep);
+  border-color: var(--deep);
+  color: #fff;
 }
 button.primary:hover {
   background: var(--pine);
-}
-button.quiet,
-.textbtn {
-  font-size: 13px;
-  border-color: transparent;
-  background: transparent;
-  padding: 5px 6px;
-  color: var(--pine);
-}
-button.textbtn {
-  color: var(--sub);
-  padding: 5px 9px;
-}
-button.textbtn:hover,
-button.quiet:hover {
-  background: #e2ece7;
-  color: var(--sea);
-}
-button:focus-visible,
-input:focus,
-textarea:focus,
-select:focus,
-summary:focus-visible {
-  outline: 3px solid #399e8c50;
-  outline-offset: 1px;
   border-color: var(--pine);
 }
-input,
-textarea,
-select {
+button.plain {
+  border-color: transparent;
+  background: transparent;
+  color: var(--pine);
+  padding-inline: 8px;
+}
+button.plain:hover:not(:disabled) {
+  background: #dfeae4;
+}
+:is(button, summary, input, textarea):focus-visible {
+  outline: 2px solid var(--pine);
+  outline-offset: 1px;
+}
+label,
+legend {
+  display: block;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #3d524d;
+  min-width: 0;
+}
+label > input,
+label > textarea {
   display: block;
   width: 100%;
-  padding: 9px 12px;
-  margin-top: 5px;
-  font-weight: 400;
+  margin-top: 4px;
+}
+input,
+textarea {
   font-size: 14px;
+  font-weight: 400;
+  color: var(--ink);
+  padding: 8px 11px;
 }
 input[type='date'] {
-  min-width: 0;
-  min-height: 43px;
+  min-height: 39px;
 }
 textarea {
-  line-height: 1.8;
+  line-height: 1.7;
   resize: vertical;
 }
-label {
-  display: block;
-  font-size: 13px;
-  font-weight: 600;
-  color: #405450;
-  margin: 13px 0 0;
-  min-width: 0;
-}
-header {
-  background: white;
-  border-bottom: 1px solid var(--line);
-}
-.bar,
-main {
-  margin: auto;
-  max-width: 1480px;
-  padding: 0 clamp(22px, 4vw, 66px);
-}
-.bar,
-.brand,
-.tools,
-.row,
-.railHead,
-.tabs,
-.status,
-.diff,
-.pair {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.bar,
-.row,
-.railHead {
-  justify-content: space-between;
-}
-.bar {
-  min-height: 75px;
-  flex-wrap: wrap;
-  padding-block: 15px;
-}
-.tools {
-  flex-wrap: wrap;
-  gap: 7px;
-}
-.tools button:first-child {
-  border-color: transparent;
-}
-.brand {
-  font-size: 22px;
-  letter-spacing: -0.04em;
-  font-weight: 750;
-}
-.brand span {
-  font-size: 14px;
-  letter-spacing: 0.04em;
-  font-weight: 500;
-  color: var(--sub);
-  padding-left: 13px;
-  border-left: 1px solid var(--line);
-  margin-left: 3px;
-}
-main {
-  display: grid;
-  grid-template-columns: minmax(205px, 21%) minmax(0, 1fr);
-  gap: clamp(22px, 3vw, 51px);
-  padding-block: 34px;
-}
-aside {
-  min-width: 0;
-  border-right: 1px solid var(--line);
-  padding-right: clamp(16px, 2.1vw, 36px);
-}
-#project {
-  font-size: 18px;
-}
-#summary {
-  margin: 12px 0 26px;
-  font-size: 13px;
-  color: var(--sub);
-}
-.track {
-  background: #e1e7e4;
-  border-radius: 9px;
-  overflow: hidden;
-  height: 7px;
-  display: flex;
-  margin: 10px 0;
-}
-.track svg {
-  width: 100%;
-  height: 100%;
-}
-nav {
-  max-height: 70vh;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  margin: 10px 0 24px;
-}
-.item {
-  flex-shrink: 0;
-  display: block;
-  text-align: left;
-  white-space: normal;
-  padding: 13px 15px 14px;
-  border: 1px solid transparent;
-  background: transparent;
-  min-width: 0;
-  border-radius: 10px;
-  line-height: 1.6;
-}
-.item[aria-current='true'] {
-  border-color: #99bcab;
-  background: white;
-  box-shadow: 0 2px 8px #0a4f3810;
-}
-.item[aria-current='true'] .qid {
-  color: var(--pine);
-}
-.item .line {
-  display: flex;
-  justify-content: space-between;
-  gap: 9px;
-  align-items: center;
-  margin-bottom: 6px;
-  font-size: 12px;
-  color: var(--sub);
-  font-weight: 500;
-}
-.item .clip {
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow-wrap: anywhere;
-}
-.qid {
-  font-family: Consolas, monospace;
-  letter-spacing: 0.03em;
-  font-weight: 600;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.privacy,
-footer,
-.muted,
-#source,
-#expiry {
-  color: var(--sub);
-  font-size: 13px;
-}
-.privacy {
-  border-top: 1px solid var(--line);
-  padding-top: 20px;
-  line-height: 1.85;
-}
-.privacy b {
-  color: var(--pine);
-}
-.desk,
-.workspace > * {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-#label {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  font-size: 13px;
-  color: var(--sub);
-  min-width: 0;
-}
-#label .qid {
-  color: var(--pine);
-  font-size: 14px;
-  max-width: 12em;
-}
-.flags > div:last-child {
-  flex-shrink: 0;
-}
-.flags {
-  flex-wrap: wrap;
-}
-.evidence {
-  background: #e8f1ea;
-  border-radius: 12px;
-  padding: 20px 25px 19px;
-  color: #133e33;
-  border: 1px solid #d1e2d4;
-}
-.evidence h3 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  color: var(--pine);
-}
-.evidence h3:before {
-  content: '';
-  display: block;
-  width: 4px;
-  height: 15px;
-  background: var(--pine);
-  border-radius: 2px;
-}
-blockquote {
-  font-weight: 600;
-  font-size: clamp(17px, 1.36vw, 21px);
-  line-height: 1.75;
-  margin: 8px 0 3px;
-}
-#terms {
-  display: flex;
-  gap: 6px 8px;
-  flex-wrap: wrap;
-  align-items: center;
-  margin-top: 15px;
-  font-size: 13px;
-}
-.term {
-  display: inline-block;
-  padding: 2px 9px;
-  border: 1px solid #d4e0d6;
-  border-radius: 6px;
-  background: #ffffffc4;
-}
-.value {
-  background: #216956;
-  color: white;
-  border-color: transparent;
-}
-.badword {
-  color: #913b2d;
-  background: #fff9f4;
-  border-color: #e9d9cd;
-}
-.workspace {
-  display: grid;
-  grid-template-columns: 1.09fr 1fr;
-  gap: 18px;
-  margin-top: 18px;
-}
-.panel,
-#comparison:not(:empty) {
-  background: white;
-  border: 1px solid var(--line);
-  padding: clamp(16px, 1.55vw, 25px);
-  border-radius: 12px;
-}
-.panel > .row:first-child {
-  min-height: 35px;
-}
-.tabs {
-  background: #f0f3f0;
-  padding: 3px;
-  border-radius: 8px;
-  gap: 1px;
-}
-.tabs button {
-  border: 1px solid transparent;
-  padding: 4px 12px;
-  font-size: 13px;
-  background: transparent;
-  color: var(--sub);
-  border-radius: 6px;
-}
-.tabs button[aria-pressed='true'] {
-  background: white;
-  border-color: #dde6df;
-  color: var(--sea);
-  box-shadow: 0 1px 3px #14372c14;
-}
-#sampleText {
-  font-size: 16px;
-  min-height: 106px;
-  background: #fcfdfa;
-  color: var(--ink);
-  padding: 13px 14px;
-}
-details {
-  margin-top: 15px;
-  border-top: 1px solid #e3e9e4;
-  padding-top: 12px;
-}
-details summary {
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 550;
-  color: var(--pine);
-  overflow-wrap: anywhere;
+::placeholder {
+  color: #7b8c87;
+  opacity: 1;
 }
 .pair {
-  align-items: flex-start;
-  gap: 13px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
 .pair > * {
-  flex: 1;
   min-width: 0;
 }
-.row.end {
-  justify-content: flex-end;
-  margin-top: 16px;
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
-.risk {
-  --tone: #ac3820;
-  --tint: #fdf0ea;
+.chip {
+  font-size: 13px;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+.tag {
+  display: inline-block;
+  background: var(--tint);
+  color: var(--tone);
+  padding: 1px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.risk,
+.regressed {
+  --tone: var(--risk);
+  --tint: var(--risk-tint);
 }
 .aligned,
 .improved {
-  --tone: #166650;
-  --tint: #e7f5ec;
+  --tone: var(--ok);
+  --tint: var(--ok-tint);
 }
 .review,
-.incomparable,
-.regressed {
-  --tone: #8c5602;
-  --tint: #fff5de;
+.incomparable {
+  --tone: var(--ask);
+  --tint: var(--ask-tint);
 }
 .absent,
 .lost,
 .changed,
 .unchanged,
 .incomplete {
-  --tone: #53656e;
-  --tint: #edf2f4;
+  --tone: var(--calm);
+  --tint: var(--calm-tint);
 }
-.tag {
-  display: inline-block;
-  background: var(--tint);
-  color: var(--tone);
-  padding: 2px 8px;
-  border-radius: 6px;
-  font-size: 12px;
-  white-space: nowrap;
+
+/* Frame */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+  padding: 11px clamp(16px, 2.2vw, 34px);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.brand span {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--sub);
+}
+#state {
+  font-size: 13px;
+  color: var(--sub);
+}
+#state.unsaved {
+  color: var(--ask);
   font-weight: 600;
 }
-.status {
-  font-size: 19px;
-  color: var(--tone);
-  line-height: 1.5;
-  font-weight: 650;
+.tools {
+  display: flex;
+  gap: 7px;
+  margin-left: auto;
 }
-.status:before {
-  content: '';
-  width: 10px;
-  height: 10px;
-  background: var(--tone);
-  border-radius: 50%;
-  box-shadow: 0 0 0 5px var(--tint);
-  margin: 0 3px 0 4px;
+.layout {
+  display: grid;
+  grid-template-columns: 268px minmax(0, 1fr);
+  max-width: 1640px;
+  margin: 0 auto;
 }
-.finding {
-  padding: 12px 14px;
-  background: var(--tint);
-  border-radius: 8px;
-  color: var(--tone);
-  margin: 10px 0;
-  font-size: 14px;
-  line-height: 1.75;
+aside {
+  padding: 20px 16px 24px clamp(16px, 2.2vw, 34px);
+  min-width: 0;
 }
-.finding b,
-.tip b {
-  display: block;
-  font-size: 13px;
+#railBody {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: calc(100dvh - 40px);
+}
+#railToggle {
+  display: none;
+}
+#filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+#filters .chip {
+  background: transparent;
+  color: var(--tone, var(--ink));
+  padding-inline: 9px;
+}
+#filters .chip b {
+  margin-left: 5px;
+  font-variant-numeric: tabular-nums;
+}
+#filters .chip[aria-pressed='true'] {
+  background: var(--tint, #dce6e1);
+  border-color: var(--tone, var(--deep));
+}
+#search {
+  width: 100%;
+}
+nav {
+  min-height: 90px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 -6px;
+  padding: 2px 6px;
+}
+.item {
+  flex-shrink: 0;
+  text-align: left;
+  white-space: normal;
+  font-weight: 400;
+  padding: 9px 11px 10px;
+  border-color: transparent;
+  background: transparent;
+}
+.item:hover {
+  background: #e2e9e5;
+  border-color: transparent;
+}
+.item[aria-current='true'] {
+  background: var(--paper);
+  border-color: var(--line);
+  font-weight: 600;
+}
+.item .line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
   margin-bottom: 3px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--sub);
 }
-.sentence {
+.item .line > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.clip {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.qid {
+  font-weight: 700;
+  color: var(--ink);
+}
+.add {
+  border-style: dashed;
+  border-color: #a9bdb4;
+  background: transparent;
+  color: var(--pine);
+}
+.privacy {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--sub);
+}
+main {
+  min-width: 0;
+  padding: 20px clamp(16px, 2.2vw, 34px) 28px 10px;
+}
+#intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  padding: 9px 10px 9px 16px;
+  margin-bottom: 18px;
+  border-radius: 9px;
+  background: #d9e8e0;
+  font-size: 14px;
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px 20px;
+}
+.head > div:first-child {
+  min-width: 0;
+}
+#label {
   font-size: 13px;
   color: var(--sub);
+}
+.caseTools {
+  display: flex;
+  flex-shrink: 0;
+}
+#verdict {
+  margin: 10px 0 16px;
+  display: grid;
+  gap: 5px;
+  min-height: 30px;
+}
+.says,
+.change {
+  display: flex;
+  align-items: baseline;
+  gap: 11px;
+  overflow-wrap: anywhere;
+}
+.says b,
+.change b {
+  flex-shrink: 0;
+  color: var(--tone);
+}
+.says {
+  font-size: 16px;
+}
+.says b {
+  background: var(--tone);
+  color: #fff;
+  padding: 1px 10px;
+  border-radius: 6px;
+}
+.change {
+  font-size: 14px;
+}
+
+/* The sheet: text, rule matrix and details share one set of columns. */
+.sheet {
+  --cols: 40% 60%;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.sheet.three {
+  --cols: 32% 34% 34%;
+}
+.cols {
+  display: grid;
+  grid-template-columns: var(--cols);
+}
+.cell {
+  min-width: 0;
+  padding: 14px 18px 16px;
+  border-left: 1px solid var(--hair);
+  overflow-wrap: anywhere;
+}
+.cell:first-child {
+  border-left: 0;
+}
+.source {
+  background: #f4f9f6;
+}
+.cellHead {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 34px;
+}
+.cellHead .plain {
+  margin-left: auto;
+  font-size: 13px;
+}
+blockquote,
+.mirror,
+.writer textarea {
+  font-size: 17px;
+  line-height: 1.85;
+}
+blockquote {
+  margin: 5px 0 8px;
+}
+/* The textarea sits on a mirror with identical metrics, so words can be marked while typing. */
+.writer {
+  display: grid;
+  max-height: 46vh;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
   margin-top: 5px;
 }
-.tip {
-  font-size: 14px;
-  margin-top: 16px;
-  line-height: 1.75;
+.writer:focus-within {
+  border-color: var(--pine);
+  box-shadow: 0 0 0 1px var(--pine);
 }
-.tip + .tip {
-  border-top: 1px dashed var(--line);
-  padding-top: 14px;
-}
-#comparison:not(:empty) {
-  margin-top: 18px;
-  padding-block: 16px;
-}
-.diff {
-  flex-wrap: wrap;
-  font-size: 14px;
-}
-.diff b {
-  margin-right: 9px;
-  color: var(--tone);
-}
-.diff + p {
-  margin-top: 7px;
-}
-footer {
-  margin-top: 20px;
-}
-dialog {
-  background: white;
-  color: var(--ink);
-  padding: 24px 27px 26px;
+.mirror,
+.writer textarea {
+  grid-area: 1 / 1;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 9px 12px;
   border: 0;
-  border-radius: 16px;
-  width: min(610px, 94vw);
-  max-height: 92dvh;
-  box-shadow: 0 12px 70px #13262221;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  letter-spacing: normal;
 }
-dialog::backdrop {
-  background: #1028246b;
+.mirror {
+  min-height: 108px;
+  color: transparent;
 }
-dialog p {
+.writer textarea {
+  height: 100%;
+  background: transparent;
+  resize: none;
+  overflow: hidden;
+  outline: 0;
+}
+mark {
+  color: inherit;
+  background: var(--term-tint);
+  border-radius: 3px;
+}
+mark.subject {
+  background: var(--subject-tint);
+}
+mark.value {
+  background: var(--value-tint);
+}
+mark.forbidden,
+mark.different {
+  background: var(--risk-tint);
+  text-decoration: underline wavy var(--risk) 1.5px;
+  text-underline-offset: 5px;
+  text-decoration-skip-ink: none;
+}
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
   font-size: 14px;
-  margin: 11px 0 16px;
 }
-dialog h3 {
-  margin-top: 17px;
+thead {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
-#guide p {
+.ruleCol {
+  width: 40%;
+}
+.three .ruleCol {
+  width: 32%;
+}
+tbody th {
+  text-align: left;
+  font-weight: 600;
+}
+tbody th,
+td {
+  border-top: 1px solid var(--hair);
+  padding: 6px 18px;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+tbody tr:first-child > * {
+  border-top-color: var(--line);
+}
+td {
+  border-left: 1px solid var(--hair);
+  color: var(--tone);
+  background: var(--fill, transparent);
+}
+td i {
+  display: inline-block;
+  width: 1.5em;
+  font-style: normal;
+  font-weight: 700;
+}
+td.ok {
+  --tone: var(--ok);
+}
+td.bad {
+  --tone: var(--risk);
+  --fill: #fdf1ed;
+  font-weight: 600;
+}
+td.part {
+  --tone: var(--risk);
+}
+td.ask {
+  --tone: var(--ask);
+  --fill: #fef8e8;
+}
+td.calm,
+td.none {
+  --tone: var(--sub);
+}
+tbody th {
+  background: #f4f9f6;
+}
+.role {
+  display: inline-block;
+  width: 60px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--sub);
+  vertical-align: top;
+  padding-top: 1px;
+}
+.role::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 2px;
+  background: #8fcaaa;
+}
+.role.subject::before {
+  background: #9dbbe0;
+}
+.role.value::before {
+  background: #3a9a74;
+}
+.role.forbidden::before {
+  background: #de7a65;
+}
+.term {
+  display: inline-block;
+  max-width: calc(100% - 64px);
+}
+.term small {
+  margin-left: 7px;
+  font-size: 12px;
+  font-weight: 400;
   color: var(--sub);
 }
-#editorError {
-  color: var(--warn);
+#details {
+  border-top: 1px solid var(--line);
+}
+#details h3 {
+  margin-bottom: 5px;
+}
+#next p {
   font-size: 14px;
+  margin-bottom: 11px;
+}
+.only-narrow {
+  display: none;
+}
+details {
+  padding: 9px 0;
+  border-top: 1px solid var(--hair);
+}
+[data-findings]:empty + details {
+  border-top: 0;
+  padding-top: 0;
+}
+summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--pine);
+}
+summary span {
+  margin-left: 9px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--sub);
+}
+details label {
+  margin-top: 10px;
+}
+.finding,
+.todo {
+  font-size: 14px;
+  padding: 7px 11px;
+  margin-bottom: 8px;
+  border-radius: 7px;
+  background: var(--tint);
+  color: var(--tone);
+}
+.todo {
+  --tint: var(--ask-tint);
+  --tone: var(--ask);
+}
+.finding q {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--ink);
+  quotes: none;
+}
+footer {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--sub);
+}
+
+/* Dialogs */
+dialog {
+  width: min(760px, 95vw);
+  max-height: 94dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 18px 70px #0c241d40;
+  overflow: hidden;
+}
+dialog::backdrop {
+  background: #0f2a2380;
+}
+dialog[open],
+#ruleForm {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+#ruleForm {
+  flex: 1;
+}
+dialog h2 {
+  font-size: 18px;
+}
+.dialogHead,
+.dialogFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 24px;
+  border-bottom: 1px solid var(--hair);
+}
+.dialogFoot {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.dialogBody {
+  overflow-y: auto;
+  padding: 18px 24px 22px;
+}
+#rules section {
+  display: grid;
+  gap: 11px;
+}
+#rules section + section {
+  margin-top: 24px;
+}
+#rules details {
+  padding: 0;
+  border: 0;
+}
+#ruleCheck {
+  font-size: 14px;
+  color: var(--tone, var(--sub));
 }
 .warning {
-  color: var(--amber);
+  margin-bottom: 18px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  font-size: 13px;
+  color: var(--ask);
+  background: var(--ask-tint);
+}
+.segmented {
+  display: inline-flex;
+  justify-self: start;
+  padding: 3px;
+  border-radius: 9px;
+  background: #e6ece9;
+}
+.segmented input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.segmented span {
+  display: block;
+  padding: 5px 15px;
+  border-radius: 7px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.segmented input:checked + span {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1px 3px #0c241d2b;
+}
+.segmented input:focus-visible + span {
+  outline: 2px solid var(--pine);
+}
+.segmented input:disabled + span {
+  cursor: default;
+}
+.picker,
+#suggest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+#suggest:empty {
+  display: none;
+}
+#picked {
+  font-size: 14px;
+  min-width: 8.5em;
+}
+#suggest .chip {
+  border-style: dashed;
+  border-color: #9db5ab;
+  font-weight: 400;
+}
+#suggest small {
+  margin-right: 5px;
+  color: var(--sub);
+}
+.hit {
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+label > .hit {
+  float: right;
+}
+.hit.good {
+  color: var(--ok);
+}
+.hit.wrong {
+  color: var(--risk);
+}
+.termRow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 5px;
+}
+.termRow input {
+  flex: 1;
+  min-width: 0;
+}
+fieldset > .plain {
+  margin: 4px 0 0 -8px;
   font-size: 13px;
 }
-#confirm {
-  width: min(420px, 94vw);
+#guide p {
+  font-size: 14px;
+  margin: 3px 0 17px;
 }
-#toast {
-  max-width: 90vw;
-  overflow-wrap: anywhere;
-  position: fixed;
-  bottom: 26px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--ink);
-  color: white;
-  padding: 11px 19px;
-  border-radius: 8px;
+.legend {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 13px;
+  margin: 8px 0 18px;
   font-size: 14px;
 }
-@media (max-width: 1040px) {
-  main {
-    grid-template-columns: 206px minmax(0, 1fr);
-    gap: 22px;
-    padding-inline: 23px;
+#confirm {
+  width: min(430px, 94vw);
+}
+#confirm p {
+  margin: 7px 0 18px;
+  font-size: 14px;
+}
+#confirm .actions {
+  justify-content: flex-end;
+}
+#toast {
+  position: fixed;
+  z-index: 5;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: max-content;
+  max-width: 92vw;
+  padding: 9px 16px;
+  border-radius: 9px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+}
+#toast button {
+  padding: 2px 10px;
+  color: #fff;
+  background: transparent;
+  border-color: #ffffff70;
+}
+#drop {
+  position: fixed;
+  inset: 12px;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--pine);
+  border-radius: 14px;
+  background: #e4f1eaf2;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+@media (max-width: 1180px) {
+  .layout {
+    grid-template-columns: 224px minmax(0, 1fr);
   }
-  .workspace {
-    grid-template-columns: 1fr;
-  }
-  .bar {
-    padding-inline: 23px;
+  .cell,
+  tbody th,
+  td {
+    padding-inline: 13px;
   }
 }
-@media (max-width: 765px) {
+@media (max-width: 860px) {
   .bar {
-    padding: 14px 17px;
-    gap: 12px;
-  }
-  .brand {
-    font-size: 20px;
+    padding: 10px 14px;
   }
   .tools {
     width: 100%;
-    gap: 5px;
-    justify-content: space-between;
+    margin: 0;
   }
   .tools button {
-    padding: 6px 8px;
+    flex: 1 1 auto;
+    padding-inline: 5px;
     font-size: 13px;
   }
-  .tools #help {
-    padding-left: 0;
+  #state {
+    margin-left: auto;
   }
-  main {
+  .layout {
     display: block;
-    padding: 19px 17px;
   }
   aside {
-    border: none;
-    padding: 0 0 9px;
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 14px;
+    padding: 12px 14px 0;
   }
-  aside > .row h3,
-  .privacy {
+  #railToggle {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    font-weight: 400;
+  }
+  #railToggle::after {
+    content: '全部核对项 ▾';
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--pine);
+  }
+  .open #railToggle::after {
+    content: '收起 ▴';
+  }
+  #railNow .tag {
+    margin-left: 9px;
+  }
+  #railBody {
     display: none;
+    position: static;
+    max-height: none;
+    padding-top: 12px;
   }
-  aside > .row {
-    float: right;
-    margin-top: -38px;
-  }
-  #summary {
-    margin: 0 0 4px;
-  }
-  .track {
-    display: none;
-  }
-  #summary span {
-    display: none;
+  .open #railBody {
+    display: flex;
   }
   nav {
-    flex-direction: row;
-    overflow-x: auto;
-    margin: 9px -4px 1px;
-    padding: 3px 4px 8px;
+    max-height: 50vh;
   }
-  .item {
-    flex: 0 0 175px;
-    background: white;
-    border-color: var(--line);
-    padding: 9px 10px;
+  main {
+    padding: 14px 14px 24px;
+  }
+  #intro,
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  #intro {
+    padding: 11px 14px 13px;
+  }
+  .caseTools {
+    margin-left: -8px;
+  }
+  .says,
+  .change {
+    flex-direction: column;
+    gap: 3px;
+  }
+  .cols {
+    display: block;
+  }
+  .cell {
+    border-left: 0;
+    padding: 12px 14px 15px;
+  }
+  .cell + .cell {
+    border-top: 1px solid var(--line);
+  }
+  .mirror {
+    min-height: 78px;
+  }
+  .only-narrow {
+    display: block;
+  }
+  thead {
+    position: static;
+    clip-path: none;
+    width: auto;
+    height: auto;
+  }
+  thead tr {
+    background: #f4f9f6;
+  }
+  thead th {
+    padding: 6px 11px;
+    border-top: 1px solid var(--line);
+    text-align: left;
+    font-size: 12px;
+    color: var(--sub);
+  }
+  .ruleCol {
+    width: 50%;
+  }
+  .three .ruleCol {
+    width: 38%;
+  }
+  tbody th,
+  td {
+    padding: 6px 11px;
     font-size: 13px;
   }
-  .item[aria-current='true'] {
-    background: #e8f1ea;
+  .role {
+    display: block;
+    width: auto;
   }
-  .item .line {
-    margin-bottom: 4px;
+  .term {
+    max-width: 100%;
   }
-  h1 {
-    font-size: 23px;
-    margin: 6px 0 16px;
-  }
-  .flags {
-    gap: 1px;
-  }
-  .flags .textbtn {
-    padding: 5px 6px;
-  }
-  #label .qid {
-    max-width: 5em;
-  }
-  .evidence {
-    padding: 15px 16px;
-  }
-  .workspace {
-    gap: 12px;
-    margin-top: 12px;
-  }
-  #comparison:not(:empty) {
-    margin-top: 12px;
-  }
-  dialog {
-    padding: 20px;
-  }
-  .pair {
-    flex-direction: column;
-    gap: 0;
-  }
-  .pair > * {
-    width: 100%;
+  .term small {
+    display: block;
+    margin: 0;
   }
   input,
-  select,
   textarea {
     font-size: 16px;
   }
-}
-@media (max-width: 375px) {
-  .tools button {
-    font-size: 12px;
-    padding: 7px 5px;
+  .dialogHead,
+  .dialogBody,
+  .dialogFoot {
+    padding-inline: 16px;
   }
-  #label {
-    font-size: 12px;
+}
+@media (max-width: 560px) {
+  #rules .pair {
+    grid-template-columns: 1fr;
   }
   .brand span {
-    font-size: 13px;
+    display: none;
   }
 }
 </style>
 </head>
 <body>
-<header><div class="bar">
-  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#153e36"/><path d="M14 8H8v18h6m6-18h6v18h-6" fill="none" stroke="#edffeb" stroke-width="2.1"/><path d="m12 17 4 4 7-9" fill="none" stroke="#a6e7a6" stroke-width="2.5"/></svg>GeoClause <span>承诺核对台</span></div>
+<header class="bar">
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#153e36"/><path d="M14 8H8v18h6m6-18h6v18h-6" fill="none" stroke="#edffeb" stroke-width="2.1"/><path d="m12 17 4 4 7-9" fill="none" stroke="#a6e7a6" stroke-width="2.5"/></svg>GeoClause<span>承诺核对台</span></div>
+  <p id="state" role="status"></p>
   <div class="tools">
-    <button id="help">使用说明</button><button id="load">导入 JSON</button><button id="save">保存项目</button><button id="report" class="primary">导出报告 ↓</button>
+    <button id="help" class="plain">使用说明</button>
+    <button id="load">导入</button>
+    <button id="save" title="Ctrl + S">保存项目</button>
+    <button id="report">导出报告</button>
+    <button id="reset">新建项目</button>
     <input hidden type="file" id="file" accept=".json,application/json">
   </div>
-</div></header>
-<main>
-  <aside>
-    <div class="railHead"><h2 id="project">虚构示例</h2><button id="reset" class="quiet">新建项目</button></div>
-    <div id="summary"></div>
-    <div class="row"><h3>核对清单</h3><button id="add" class="quiet">＋ 新增</button></div>
-    <nav id="cases" aria-label="问题列表"></nav>
-    <div class="privacy"><b>●&ensp;仅在本页处理</b><br>关页前请保存 JSON。项目和报告都含原文，转发前请脱敏。</div>
+</header>
+<div class="layout">
+  <aside id="rail">
+    <button id="railToggle" aria-expanded="false" aria-controls="railBody"><span id="railNow"></span></button>
+    <div id="railBody">
+      <div id="filters" role="group" aria-label="按结果筛选"></div>
+      <input type="search" id="search" placeholder="搜索编号、问题或主体" aria-label="搜索核对项" hidden>
+      <nav id="cases" aria-label="核对清单"></nav>
+      <button id="add" class="add">＋ 新增核对项</button>
+      <p class="privacy">内容只在本页内存里处理，不联网、不自动保存。关页前请保存项目，转发文件前请脱敏。</p>
+    </div>
   </aside>
-  <section class="desk">
-    <div class="row flags"><div id="label"></div><div><button id="edit" class="textbtn">编辑规则</button><button id="copycase" class="textbtn">复制</button><button id="remove" class="textbtn">删除</button></div></div>
-    <h1 id="question"></h1>
-    <section class="evidence">
-      <div class="row"><h3>核准依据</h3><span id="expiry"></span></div>
-      <blockquote id="quote"></blockquote>
-      <div id="source"></div>
-      <div id="terms"></div>
+  <main>
+    <div id="intro">
+      <p><b>这是虚构示例。</b>随便改原文，判定会立即更新。准备好后换成你自己的承诺。</p>
+      <button id="start" class="primary">核对我的内容</button>
+    </div>
+    <div class="head">
+      <div>
+        <p id="label"></p>
+        <h1 id="question"></h1>
+      </div>
+      <div class="caseTools"><button id="edit" class="plain">编辑规则</button><button id="copycase" class="plain">复制</button><button id="remove" class="plain">删除</button></div>
+    </div>
+    <div id="verdict" role="status"></div>
+    <section class="sheet" id="sheet" aria-label="原话与样本对照">
+      <div class="cols" id="texts"></div>
+      <div id="matrix"></div>
+      <div class="cols" id="details"></div>
     </section>
-    <section class="workspace">
-      <div class="panel" id="entry"></div>
-      <div class="panel verdict" aria-live="polite" id="result"></div>
-    </section>
-    <div id="comparison"></div>
-    <footer>仅按已填规则核对文字。请核实原件、实际主体和发布权限。工具不会访问引文网址或调用模型。</footer>
-  </section>
-</main>
-<dialog id="rules">
-  <form id="ruleForm">
-    <div class="row"><h2 id="editorTitle">编辑核对规则</h2><button type="button" class="textbtn" data-close>取消</button></div>
-    <p class="muted">一题核对一条承诺。原件有多种适用场景时，请拆成多项。</p>
-    <div class="pair"><label>核对对象<select name="kind"><option value="draft">自有文案</option><option value="answer">AI 搜索回答</option></select></label>
-    <label>主体名称或型号<input required maxlength="160" name="subject" placeholder="青屿器材"></label></div>
-    <label>采购问题<input required maxlength="1000" name="question" placeholder="现货接头多久能发出？"></label>
-    <label>资料标题（主体仅在标题中时填写）<input name="heading" maxlength="400" placeholder="原文的标题或表头，勿自行补写"></label>
-    <label>依据原句<textarea name="quote" required rows="2" maxlength="4000" placeholder="请粘贴一条含条件的完整原话"></textarea></label>
-    <div class="pair"><label>依据地址或文档版本<input required name="source" maxlength="2000" placeholder="核准报价单 · 第 2 版"></label><label>有效期至（可留空）<input type="date" name="validUntil"></label></div>
-    <label>核对值<input name="value" required maxlength="160" placeholder="36小时|36h"></label>
-    <div class="pair"><label>必备条件（每行一组）<textarea name="conditions" rows="4" placeholder="现货|在库品&#10;最快&#10;发货|发出"></textarea></label>
-    <label>冲突词（每行一组）<textarea name="forbidden" rows="4" placeholder="到货|送达&#10;保证"></textarea></label></div>
-    <p class="muted">同义写法用 | 分隔。条件必须与主体和核对值出现在同一句。冲突词命中任一组就会提示风险。仅填写已确认的等价写法。</p>
-    <p class="warning" id="scopeNotice">更改规则将用新条件重新检查这道题的全部样本。需要保留历史口径时，请先保存原项目。</p>
-    <div id="editorError" role="alert"></div>
-    <div class="row end"><button type="submit" class="primary">应用规则</button></div>
+    <footer>只按已填规则核对文字。请另行核实原件、实际主体和发布权限。工具不会打开引用网址，也不会调用模型。</footer>
+  </main>
+</div>
+
+<dialog id="rules" aria-labelledby="editorTitle">
+  <form id="ruleForm" novalidate>
+    <div class="dialogHead"><h2 id="editorTitle"></h2><button type="button" class="plain" id="editorCancel">取消</button></div>
+    <div class="dialogBody">
+      <p class="warning" id="scopeNotice">改动会用新规则重新核对本题的全部样本。要保留旧口径，请先保存项目，或改用「复制」。</p>
+      <section>
+        <h3>1　要核对什么</h3>
+        <div class="segmented" id="kindPick" role="radiogroup" aria-label="核对对象">
+          <label><input type="radio" name="kind" value="draft" checked><span>自己写的文案</span></label>
+          <label><input type="radio" name="kind" value="answer"><span>AI 搜索的回答</span></label>
+        </div>
+        <label>采购方会怎么问<input name="question" maxlength="1000" placeholder="现货接头多久能发出？"></label>
+      </section>
+      <section>
+        <h3>2　核准过的原话</h3>
+        <label>原句，只放一句<textarea name="quote" rows="2" maxlength="4000" placeholder="青屿器材的现货接头在审核通过后最快 36 小时发货。"></textarea></label>
+        <div class="pair"><label>出处<input name="source" maxlength="2000" placeholder="核准报价单 · 第 2 版，或网址"></label>
+        <label>有效期至（可留空）<input type="date" name="validUntil"></label></div>
+        <details id="headingBox"><summary>原句里没有写明主体？</summary><label>原件的标题或表头<input name="heading" maxlength="400" placeholder="照抄原件，勿自行补写"></label></details>
+      </section>
+      <section>
+        <h3>3　哪些词不能变</h3>
+        <p class="muted">在上面的原句里选中几个字，再点按钮。也可以直接填写。同义写法用 | 分隔。</p>
+        <div class="picker" role="group" aria-label="把选中的字设为"><span id="picked">先在原句里选字</span><button type="button" data-pick="subject">设为主体</button><button type="button" data-pick="value">设为核对值</button><button type="button" data-pick="conditions">加为条件</button></div>
+        <div id="suggest"></div>
+        <div class="pair"><label>主体名称或型号<span class="hit" data-hit="subject"></span><input name="subject" maxlength="160" placeholder="青屿器材"></label>
+        <label>核对值<span class="hit" data-hit="value"></span><input name="value" maxlength="160" placeholder="36小时|36h"></label></div>
+        <div class="pair">
+          <fieldset><legend>不能丢的条件</legend><div class="terms" id="conditions"></div><button type="button" class="plain" data-row="conditions">＋ 加一条</button></fieldset>
+          <fieldset><legend>不该出现的说法</legend><div class="terms" id="forbidden"></div><button type="button" class="plain" data-row="forbidden">＋ 加一条</button></fieldset>
+        </div>
+      </section>
+      <section id="firstText">
+        <h3>4　待核对的文字</h3>
+        <label>原样粘贴，可以稍后再填<textarea name="text" rows="3" maxlength="16000"></textarea></label>
+      </section>
+    </div>
+    <div class="dialogFoot"><p id="ruleCheck" aria-live="polite"></p><button type="submit" class="primary">完成</button></div>
   </form>
 </dialog>
-<dialog id="guide">
-  <div class="row"><h2>三步核对一条承诺</h2><button data-close>关闭</button></div>
-  <h3>1　从原件提取规则</h3>
-  <p>点击「新建项目」。填写一个采购问题，例如“现货多久发出？”。选一条已批准的原话，填写主体、核对值和每个不能丢的条件。把“送达”列入“发货”的冲突词。核对值也可以是“免费更换”这样的文字。</p>
-  <h3>2　粘贴原文，保留引文</h3>
-  <p>把文案或回答原样贴入初测。AI 搜索另填实际入口、模型、模式、地区和实际引用的资料原句。引文与登记依据相符，也可能被回答曲解。网址不会被打开。</p>
-  <h3>3　改稿后复测</h3>
-  <p>添加复测，粘贴新稿或同题新回答。入口变化、模型未知等情况会单列。只有可比样本从风险变成条件齐全，才算文字改善。提及消失会单列。</p>
-  <h3>如何解读结果</h3>
-  <p>条件齐全只代表命中规则。转述、疑问、否定、多对象、单位换算都可能误判。未识别到承诺时，请检查别名和单位。没有可核实的来源时，先补材料。搜索效果与询盘需另行测量。</p>
-  <p>按「保存项目」下载可再次导入的 JSON，或导出 Markdown 报告。只在本页内存里处理，刷新会丢弃尚未保存的内容。</p>
-  <button id="demo">重新载入虚构示例</button>
+
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="dialogHead"><h2 id="guideTitle">怎么用</h2><button class="plain" data-close>关闭</button></div>
+  <div class="dialogBody">
+    <h3>1　登记一条核准过的原话</h3>
+    <p>一题只核对一条承诺。粘贴原句，选出主体、核对值和不能丢的条件。原件有多种适用场景时，请拆成多题。把「送达」登记为「发货」的冲突说法。</p>
+    <h3>2　粘贴待核对的文字</h3>
+    <p>原样粘贴即可看到判定。AI 回答还要记录平台入口、日期、模型、检索模式和地区，并抄下它实际引用的来源与原句。没有显示的信息填「未知」。</p>
+    <h3>3　改完再比一次</h3>
+    <p>自有文案添加改稿，AI 回答用同一个问题重测后添加复测。入口、模型、模式或地区不同，结果会标为不可比，不计改善。</p>
+    <h3>四种判定</h3>
+    <dl class="legend">
+      <dt><span class="tag aligned">条件对齐</span></dt><dd>命中了规则。仍需核对主体归属、事实真伪，以及没写进规则的限制。</dd>
+      <dt><span class="tag risk">有风险</span></dt><dd>漏了条件、改了数值，或出现冲突说法。</dd>
+      <dt><span class="tag review">待复核</span></dt><dd>句子含否定、疑问、对比或多组数值，或依据本身有问题。请人工判断。</dd>
+      <dt><span class="tag absent">未识别</span></dt><dd>没找到目标承诺。可能是换了写法或单位，不代表已经改对。</dd>
+    </dl>
+    <h3>文件</h3>
+    <p>「保存项目」得到 JSON，下次用「导入」继续，也可以直接拖进页面。「导出报告」得到 Markdown。两种文件都含原文。</p>
+    <button id="demo">重新载入虚构示例</button>
+  </div>
 </dialog>
-<dialog id="confirm"><h2 id="confirmTitle"></h2><p id="confirmBody"></p><div class="row end"><button data-close>取消</button><button id="proceed" class="primary">继续</button></div></dialog>
-<div id="toast" role="status" hidden></div>
+
+<dialog id="confirm" aria-labelledby="confirmTitle"><div class="dialogBody"><h2 id="confirmTitle"></h2><p id="confirmBody"></p><div class="actions" id="confirmActions"></div></div></dialog>
+<div id="drop" hidden>松开即可导入项目 JSON</div>
+<div id="toast" hidden><span id="toastText" role="status"></span><button id="toastAction" hidden></button></div>
 <noscript>需要启用 JavaScript 才能在本机运行核对。</noscript>
 <script>/* GeoClause. Same deterministic checks in a browser, Node and the agent skill. */
 (function (root, factory) {
@@ -798,7 +1168,9 @@ dialog h3 {
       .replace(/(\d),(?=\d{3}(?!\d))/g, '$1')
       .replace(/[\s\u200B-\u200D\uFEFF]/gu, '')
       .replace(/(?<![a-z\d.])\d+\.\d+(?=[\u4e00-\u9fff%°])/g, (n) => n.replace(/\.?0+$/, ''));
-  const variants = (s) => s.split('|').map((t) => clean(t));
+  // Chinese IMEs type a full-width bar. Treat it as the same separator.
+  const variants = (s) => s.split(/[|｜]/).map((t) => clean(t));
+  const primary = (s) => s.split(/[|｜]/)[0];
   const split = (s) =>
     s
       .split(/(?<=[。！？!?；;])|(?<=\.)(?=\s)|[\r\n]+/u)
@@ -809,6 +1181,7 @@ dialog h3 {
     /^(?:未知|未披露|未记录|未提供|未公开|未标注|不详|不明|无|默认未知|待确认|待查|待定|未知版本|无来源|无资料|暂无来源|暂无数据|未知模型|未知地区|无数据|未显示|未说明|不清楚|待核实|未填写|平台未披露|平台未公开|unknown|none|tbd|n\/a|null|\?|-+)$/i.test(
       s.trim(),
     );
+  const LINK = /https?:\/\/[^\s，。！？；]+/gi;
   const required = (ok, msg) => {
     if (!ok) throw new Error(msg);
   };
@@ -900,7 +1273,7 @@ dialog h3 {
   }
 
   // 8天 must not match 18天 or 0.8天. ABC must not match ABC-Pro.
-  function contains(s, t) {
+  function* find(s, t) {
     let at = -1;
     while ((at = s.indexOf(t, at + 1)) >= 0) {
       const prev = s[at - 1] || '',
@@ -917,10 +1290,10 @@ dialog h3 {
       if (/^[a-z]/.test(t) && /[a-z0-9_-]/.test(prev)) continue;
       if (/[a-z]/.test(t) && /\d$/.test(t) && /[a-z_+-]/.test(next)) continue;
       if (/[a-z]$/.test(t) && /[a-z0-9_+-]/.test(next)) continue;
-      return true;
+      yield at;
     }
-    return false;
   }
+  const contains = (s, t) => !find(s, t).next().done;
   const has = (s, group) => variants(group).some((t) => contains(s, t));
   const missing = (s, c) => c.conditions.filter((t) => !has(s, t));
   const forbidden = (s, c) => c.forbidden.filter((t) => has(s, t));
@@ -985,7 +1358,8 @@ dialog h3 {
       const q = quantity(v);
       if (q) for (const u of families.find((a) => a.includes(q.unit)) || [q.unit]) units.add(u);
     }
-    const found = [];
+    const found = [],
+      spots = [];
     if (units.size) {
       const list = [...units].sort((a, b) => b.length - a.length);
       for (const m of s.matchAll(/\d+(?:\.\d+)?/g)) {
@@ -993,10 +1367,13 @@ dialog h3 {
         const u = list.find(
           (u) => rest.startsWith(u) && !(/[a-z]$/.test(u) && /[a-z]/.test(rest[u.length] || '')),
         );
-        if (u) found.push(m[0] + u);
+        if (u) {
+          found.push(m[0] + u);
+          spots.push(m.index);
+        }
       }
     }
-    return { found, different: found.filter((v) => !allowed.includes(v)) };
+    return { found, spots, different: found.filter((v) => !allowed.includes(v)) };
   }
   function ambiguous(s) {
     return /(?:没有|没法|未曾|不属|难以|未能|未确认|未证实|未保证|未提供|未获|存疑|不确定|误解|不正确|不实|不保证|不承诺|无法|不能|并非|不是|不含|不适用|不一定|不支持|不可|不提供|不可以|不满足|不具备|不给|不保修|不允许|不享|不具|不免费|不符合|不受理|不给予|不采用|不建议|不要|不代表|不等于|未必|否认|尚未|网传|据说|听说|谣言|传言|不属实|不准确|错误|是否|能否|吗[?。]?$|[?]|反例|澄清|误传|未经|暂无|尚无|并不|非现货|不在库|不发货|不享受|不予|不包括|未承诺)/u.test(
@@ -1113,7 +1490,7 @@ dialog h3 {
       risk = false;
     if (blocked) add('EVIDENCE', blocked, c.quote);
     for (const sentence of split(sample.text)) {
-      const s = clean(sentence.replace(/https?:\/\/[^\s，。！？；]+/gi, ''));
+      const s = clean(sentence.replace(LINK, ''));
       const match = has(s, c.value);
       const subject = has(s, c.subject);
       const bad = forbidden(s, c);
@@ -1162,7 +1539,7 @@ dialog h3 {
         add(
           'VALUE',
           '核对值应为「' +
-            c.value.split('|')[0] +
+            primary(c.value) +
             '」，本句出现「' +
             numbers.different.join('、') +
             '」。',
@@ -1181,7 +1558,7 @@ dialog h3 {
       }
       if (match && gaps.length) {
         risk = true;
-        add('MISSING', '本句缺少「' + gaps.map((t) => t.split('|')[0]).join('、') + '」。', sentence);
+        add('MISSING', '本句缺少「' + gaps.map(primary).join('、') + '」。', sentence);
       }
       if (match && numbers.different.length) {
         review = true;
@@ -1257,7 +1634,78 @@ dialog h3 {
     });
     return { version: 1, summary, results };
   }
-  return Object.freeze({ audit, validate });
+
+  // Normalised text with the source range of every remaining character.
+  function project(raw) {
+    const links = [...raw.matchAll(LINK)].map((m) => [m.index, m.index + m[0].length]);
+    let list = [],
+      at = 0;
+    for (const ch of raw) {
+      const start = at;
+      at += ch.length;
+      if (links.some(([a, b]) => start >= a && start < b)) continue;
+      for (const unit of ch.normalize('NFKC').toLowerCase().split('')) list.push([unit, start, at]);
+    }
+    const text = () => list.map((x) => x[0]).join('');
+    const drop = (pattern, range) => {
+      const gone = new Set();
+      for (const m of text().matchAll(pattern)) {
+        const [from, to] = range(m);
+        for (let i = from; i < to; i++) gone.add(i);
+      }
+      list = list.filter((_, i) => !gone.has(i));
+    };
+    drop(/(\d),(?=\d{3}(?!\d))/g, (m) => [m.index + 1, m.index + 2]);
+    drop(/[\s\u200B-\u200D\uFEFF]/gu, (m) => [m.index, m.index + m[0].length]);
+    drop(/(?<![a-z\d.])\d+\.\d+(?=[\u4e00-\u9fff%°])/g, (m) => {
+      const end = m.index + m[0].length;
+      return [end - (/\.?0+$/.exec(m[0])?.[0].length || 0), end];
+    });
+    // Rare combining sequences may not map one to one. Report no positions then.
+    return text() === clean(raw.replace(LINK, '')) ? list : null;
+  }
+
+  // Shows which registered words literally occur, and where. It explains a verdict
+  // and never decides one. Incomplete rules are accepted so an editor can preview.
+  function trace(c, text) {
+    const terms = (group) => (group ? variants(group).filter(Boolean) : []);
+    const words = (s, group) => terms(group).filter((t) => contains(s, t));
+    const roles = [
+      ['subject', [c.subject]],
+      ['value', [c.value]],
+      ['condition', c.conditions || []],
+      ['forbidden', c.forbidden || []],
+    ];
+    let cursor = 0;
+    return split(text).map((sentence) => {
+      const start = text.indexOf(sentence, cursor);
+      cursor = start + sentence.length;
+      const s = clean(sentence.replace(LINK, ''));
+      const numbers = checkNumbers(s, { value: c.value || '' });
+      const map = project(sentence);
+      const marks = [];
+      const mark = (role, from, size) =>
+        map && marks.push({ role, start: start + map[from][1], end: start + map[from + size - 1][2] });
+      for (const [role, groups] of roles)
+        for (const group of groups)
+          for (const t of terms(group)) for (const at of find(s, t)) mark(role, at, t.length);
+      numbers.found.forEach((v, i) => {
+        if (numbers.different.includes(v)) mark('different', numbers.spots[i], v.length);
+      });
+      return {
+        sentence,
+        start,
+        end: cursor,
+        subject: words(s, c.subject).length > 0,
+        value: words(s, c.value).length > 0,
+        different: numbers.different,
+        conditions: (c.conditions || []).map((t) => words(s, t).length > 0),
+        forbidden: (c.forbidden || []).map((t) => words(s, t)),
+        marks,
+      };
+    });
+  }
+  return Object.freeze({ audit, validate, trace });
 });
 </script>
 <script>(function (root, factory) {
@@ -1317,7 +1765,7 @@ dialog h3 {
   }
 
   function choices(value) {
-    const options = value.split('|').map((term) => safe(term.trim()));
+    const options = value.split(/[|｜]/).map((term) => safe(term.trim()));
     return options.length === 1 ? options[0] : '（' + options.join('或') + '）';
   }
 
@@ -1498,7 +1946,7 @@ dialog h3 {
     return lines.join('\n');
   }
 
-  return { markdown };
+  return { markdown, safe, statuses, citations };
 });
 </script>
 <script>const EXAMPLE = {"version":1,"cases":[{"id":"A01","kind":"answer","subject":"青屿器材","question":"青屿器材的接头最快多久能收到？","source":"https://qingyu.example/shipping","quote":"青屿器材的现货接头在审核通过后最快 36 小时发货。","value":"36小时|36h","conditions":["现货|在库品","审核通过后|审核完成后","最快","发货|发出"],"forbidden":["到货|送达|收到","保证|一定|承诺","所有订单|全系列"],"before":{"date":"2026-09-01","channel":"示例搜索 · 网页","model":"样例模型 A","mode":"联网","region":"华东","text":"青屿器材的接头保证 36 小时送达。","citation":"https://qingyu.example/shipping","excerpt":"接头可通过线上选型。"}},{"id":"A02","kind":"draft","subject":"折岸印务","question":"折岸印务的样本册可以混款起订吗？","source":"样本册报价说明 · 第 3 版","quote":"折岸印务的数码样本册每款 80 本起订。","value":"80本","conditions":["数码","每款|单款","起订|起印"],"forbidden":["混款|合计"],"before":{"date":"2026-09-01","channel":"官网 FAQ","text":"折岸印务的数码样本册可以混款，合计 80 本起订。"},"after":{"date":"2026-09-15","channel":"官网 FAQ","text":"折岸印务的数码样本册每款 80 本起订。"}},{"id":"A03","kind":"answer","subject":"栗沙仪表","question":"栗沙仪表的校准服务覆盖哪些地区？","source":"https://lisha.example/service","quote":"栗沙仪表为宁城城区的在保仪表提供免费上门校准。","value":"免费上门校准","conditions":["宁城城区","在保|保修期内"],"forbidden":["全国|异地","终身"],"before":{"date":"2026-09-01","channel":"示例搜索 · 网页","model":"样例模型 A","mode":"联网","region":"华东","text":"栗沙仪表提供全国免费上门校准。"},"after":{"date":"2026-09-15","channel":"示例搜索 · 网页","model":"样例模型 A","mode":"联网","region":"华东","text":"栗沙仪表也提供仪表安装咨询。"}},{"id":"A04","kind":"answer","subject":"汀禾纸业","question":"汀禾纸业的防潮纸箱单价是多少？","source":"https://tinghe.example/prices","quote":"汀禾纸业的标准款防潮纸箱整托采购时单价 6.5 元/件，含税。","value":"6.5元/件","conditions":["标准款","整托","含税"],"forbidden":["不含税","定制款"],"before":{"date":"2026-09-01","channel":"示例搜索 · 网页","model":"样例模型 A","mode":"联网","region":"华东","text":"汀禾纸业的防潮纸箱每件 5 元。"},"after":{"date":"2026-09-15","channel":"示例搜索 · App","model":"样例模型 A","mode":"联网","region":"华东","text":"汀禾纸业的标准款防潮纸箱整托采购时单价 6.5 元/件，含税。","citation":"https://tinghe.example/prices","excerpt":"汀禾纸业的标准款防潮纸箱整托采购时单价 6.5 元/件，含税。"}},{"id":"A05","kind":"draft","subject":"闻野包装","question":"闻野包装可以免费更换封条吗？","source":"售后政策 · 2026 年 8 月版","quote":"闻野包装对运输破损的原装封条提供免费更换。","value":"免费更换","conditions":["运输破损","原装"],"forbidden":["所有","无条件"],"before":{"date":"2026-09-01","channel":"视频字幕","text":"闻野包装没有承诺所有破损的封条都免费更换。"}}]};</script>
@@ -1515,30 +1963,14 @@ dialog h3 {
     const d = new Date();
     return new Date(+d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   };
-  const status = {
-    aligned: '条件齐全',
-    risk: '有风险',
-    review: '待复核',
-    absent: '未识别',
-    incomplete: '待填写',
-  };
-  const reason = {
-    MISSING: '漏掉条件',
-    FORBIDDEN: '承诺超出范围',
-    VALUE: '数值或单位有变化',
-    SUBJECT: '主体不明',
-    SCOPE: '范围有歧义',
-    CONTEXT: '需要读上下文',
-    UNIT: '核对单位',
-    EVIDENCE: '先核实依据',
-    ABSENT: '缺少可核对的表述',
-  };
-  const cite = {
-    matched: '出处与原句匹配',
-    partial: '引文未与有效原句匹配',
-    link_only: '仅有出处，缺少引文',
-    none: '未登记引用',
-    other: '与登记的出处不同',
+  const status = { ...GeoReport.statuses, incomplete: '待填写' };
+  const cite = GeoReport.citations;
+  const citeHelp = {
+    matched: '出处与登记的依据一致，引文也吻合。回答仍可能曲解原文。',
+    partial: '抄录的引文与核准原话对不上。请回到来源，核对完整原句。',
+    link_only: '只有出处。请打开来源，抄下实际看到的原句。',
+    none: '回答没有给出引用时，保留空白即可，不要代填。',
+    other: '回答引用的不是登记的依据。请确认那个来源是否适用。',
   };
   const shift = {
     improved: '文字改善',
@@ -1546,317 +1978,893 @@ dialog h3 {
     incomparable: '不可比',
     regressed: '新增风险',
     unchanged: '判定未变',
-    changed: '判定变化',
+    changed: '判定有变化',
   };
+  const names = (c) =>
+    c.kind === 'answer'
+      ? { before: '初测', after: '复测', text: 'AI 回答原文', channel: '平台与入口' }
+      : { before: '初稿', after: '改稿', text: '待审文案', channel: '发布位置' };
+  const alternatives = (group) => group.split(/[|｜]/).map((t) => t.trim());
   const tag = (s) => `<span class="tag ${s}">${status[s]}</span>`;
+
   let input = copy(EXAMPLE),
     example = true,
     selected = 0,
-    side = 'before',
-    dirty = false;
-  let editing, timer;
+    dirty = false,
+    savedOnce = false,
+    filter = 'all',
+    editing,
+    formStart = '';
+  let states = [];
   const current = () => input.cases[selected];
-  function notify(message) {
-    $('toast').textContent = message;
+
+  /* Messages and confirmations */
+  let toastTimer;
+  function notify(message, action) {
+    $('toastText').textContent = message;
+    $('toastAction').hidden = !action;
+    if (action) {
+      $('toastAction').textContent = action.label;
+      $('toastAction').onclick = () => {
+        $('toast').hidden = true;
+        action.run();
+      };
+    }
     $('toast').hidden = false;
-    clearTimeout(timer);
-    timer = setTimeout(() => ($('toast').hidden = true), 4500);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => ($('toast').hidden = true), action ? 9000 : 4500);
   }
-  function confirmAction(title, body, fn) {
+  function ask(title, body, choices) {
     $('confirmTitle').textContent = title;
     $('confirmBody').textContent = body;
-    $('proceed').onclick = () => {
-      $('confirm').close();
-      fn();
-    };
+    $('confirmActions').replaceChildren(
+      ...choices.map(({ label, primary, run }) => {
+        const b = document.createElement('button');
+        b.textContent = label;
+        if (primary) b.className = 'primary';
+        b.onclick = () => {
+          $('confirm').close();
+          run?.();
+        };
+        return b;
+      }),
+    );
     $('confirm').showModal();
   }
   function replace(fn) {
-    if (dirty)
-      confirmAction('替换当前项目？', '未保存的内容将丢失。需要保留时，请先取消并保存项目。', fn);
-    else fn();
+    if (!dirty) return fn();
+    ask('当前项目还没保存', '继续后，未保存的内容会丢失。', [
+      { label: '取消' },
+      { label: '不保存，继续', run: fn },
+      { label: '先保存再继续', primary: true, run: () => save() && fn() },
+    ]);
+  }
+
+  /* Evaluation. A draft verdict is shown as soon as there is text to check. */
+  function gaps(sample, c) {
+    const list = [];
+    if (!sample.text?.trim()) list.push(names(c).text);
+    if (!sample.channel?.trim()) list.push(names(c).channel);
+    if (!sample.date) list.push('记录日期');
+    if (sample.excerpt?.trim() && !sample.citation?.trim()) list.push('引用出处');
+    return list;
+  }
+  const complete = (c) => !gaps(c.before, c).length && !(c.after && gaps(c.after, c).length);
+  function preview(c) {
+    const fill = (s) => {
+      const t = { ...s, channel: s.channel?.trim() ? s.channel : '未填写', date: s.date || today() };
+      if (!t.citation?.trim()) delete t.excerpt;
+      return t;
+    };
+    const ready = (s) => s && s.text?.trim();
+    const run = (before, after) => {
+      const item = { ...c, before: fill(before) };
+      if (after) item.after = fill(after);
+      else delete item.after;
+      return GeoClause.audit({ version: 1, cases: [item] }).results[0];
+    };
+    try {
+      if (ready(c.before)) return run(c.before, ready(c.after) ? c.after : null);
+      if (ready(c.after)) return { before: null, after: run(c.after).before, comparison: null };
+      return { before: null, after: null, comparison: null };
+    } catch (e) {
+      return { before: null, after: null, comparison: null, error: e.message };
+    }
+  }
+  function stateOf(c) {
+    if (!complete(c)) return 'incomplete';
+    const r = preview(c);
+    return (r.after || r.before)?.status || 'incomplete';
+  }
+
+  /* Left rail */
+  function drawState() {
+    $('state').textContent = example
+      ? dirty
+        ? '示例已改动'
+        : '虚构示例'
+      : dirty
+        ? '有未保存的更改'
+        : savedOnce
+          ? '已保存'
+          : '';
+    $('state').className = dirty && !example ? 'unsaved' : '';
+    $('intro').hidden = !example;
+    $('reset').hidden = example;
+    $('report').className = example ? '' : 'primary';
+  }
+  const railOrder = ['risk', 'review', 'absent', 'incomplete', 'aligned'];
+  function drawList() {
+    const n = input.cases.length;
+    const count = (s) => states.filter((t) => t === s).length;
+    if (filter !== 'all' && !count(filter)) filter = 'all';
+    $('filters').innerHTML = [['all', '全部', n], ...railOrder.map((s) => [s, status[s], count(s)])]
+      .filter(([k, , v]) => k === 'all' || v)
+      .map(
+        ([k, label, v]) =>
+          `<button class="chip ${k}" data-filter="${k}" aria-pressed="${k === filter}">${label}<b>${v}</b></button>`,
+      )
+      .join('');
+    $('search').hidden = n < 8;
+    const q = n < 8 ? '' : $('search').value.trim().toLowerCase();
+    const top = $('cases').scrollTop;
+    $('cases').innerHTML =
+      input.cases
+        .map((c, i) => {
+          if (filter !== 'all' && states[i] !== filter) return '';
+          if (q && !(c.id + c.question + c.subject).toLowerCase().includes(q)) return '';
+          const kind = (c.kind === 'answer' ? 'AI 回答' : '文案') + (c.after ? ' · 有' + names(c).after : '');
+          return `<button class="item" data-index="${i}" aria-current="${i === selected}"><span class="line"><span><span class="qid">${escape(c.id)}</span> ${kind}</span>${tag(states[i])}</span><span class="clip">${escape(c.question)}</span></button>`;
+        })
+        .join('') || '<p class="muted">没有符合的核对项。</p>';
+    $('cases').scrollTop = top;
+    $('railNow').innerHTML =
+      `<span class="qid">${escape(current().id)}</span> ${selected + 1} / ${n}${tag(states[selected])}`;
+    $('add').disabled = $('copycase').disabled = n >= 300;
+    $('remove').disabled = n <= 1;
+  }
+  function select(i, focus) {
+    selected = i;
+    render();
+    const item = $('cases').querySelector('[aria-current=true]');
+    item?.scrollIntoView({ block: 'nearest' });
+    if (focus) item?.focus();
+  }
+
+  /* Comparison sheet */
+  const rank = { subject: 1, condition: 2, value: 3, different: 4, forbidden: 5 };
+  function paint(text, marks) {
+    const layer = new Array(text.length).fill('');
+    for (const m of marks)
+      for (let i = m.start; i < m.end; i++) if (!layer[i] || rank[m.role] > rank[layer[i]]) layer[i] = m.role;
+    let html = '';
+    for (let i = 0; i < text.length;) {
+      let j = i + 1;
+      while (j < text.length && layer[j] === layer[i]) j++;
+      const part = escape(text.slice(i, j));
+      html += layer[i] ? `<mark class="${layer[i]}">${part}</mark>` : part;
+      i = j;
+    }
+    return html;
+  }
+  // Highlight only sentences that the engine tied to this promise, if there are any.
+  function relevant(c, text, result) {
+    const all = GeoClause.trace(c, text || '');
+    const own = result ? all.filter((t) => result.sentences.includes(t.sentence)) : [];
+    return { all, own };
+  }
+  function drawMirror(side, found) {
+    const c = current(),
+      text = c[side].text || '';
+    const { all, own } = found || relevant(c, text);
+    const mirror = $('texts').querySelector(`[data-mirror=${side}]`);
+    // A trailing newline needs one more character to take up a line.
+    if (mirror) mirror.innerHTML = paint(text, (own.length ? own : all).flatMap((t) => t.marks)) + '\n';
+  }
+  function drawSheet() {
+    const c = current(),
+      n = names(c),
+      pair = Boolean(c.after);
+    $('sheet').classList.toggle('three', pair);
+    $('label').textContent = `${c.id} · ${c.kind === 'answer' ? 'AI 搜索回答' : '自有文案'}`;
+    $('question').textContent = c.question;
+    const quoteMarks = GeoClause.trace(c, c.quote).flatMap((t) => t.marks);
+    const cell = (side) => `<div class="cell sample">
+        <div class="cellHead"><h2>${n[side]}</h2><span data-tag="${side}"></span>
+        ${side === 'after' ? `<button class="plain" data-do="drop">移除</button>` : pair ? '' : `<button class="plain" data-do="again">＋ 添加${n.after}</button>`}</div>
+        <div class="writer"><div class="mirror" data-mirror="${side}" aria-hidden="true"></div><textarea data-side="${side}" data-key="text" maxlength="16000" spellcheck="false" aria-label="${n[side]}，${n.text}" placeholder="原样粘贴，保留标点和上下文">${escape(c[side].text)}</textarea></div>
+      </div>`;
+    $('texts').innerHTML =
+      `<div class="cell source"><div class="cellHead"><h2>核准原话</h2></div>
+        <blockquote>${paint(c.quote, quoteMarks)}</blockquote>
+        <p class="muted">${escape([c.heading, c.source].filter(Boolean).join(' · '))}${c.validUntil ? `<br>有效期至 ${escape(c.validUntil)}` : ''}</p></div>` +
+      cell('before') +
+      (pair ? cell('after') : '');
+    const known = (k) => [
+      ...new Set(input.cases.flatMap((t) => [t.before[k], t.after?.[k]]).filter((v) => v?.trim())),
+    ];
+    const lists = ['channel', 'model', 'mode', 'region']
+      .map(
+        (k) =>
+          `<datalist id="list-${k}">${known(k)
+            .map((v) => `<option value="${escape(v)}">`)
+            .join('')}</datalist>`,
+      )
+      .join('');
+    const fields = (side) => {
+      const a = c[side],
+        ai = c.kind === 'answer';
+      const field = (k, title, placeholder = '', type = 'text') =>
+        `<label>${title}<input data-side="${side}" data-key="${k}" type="${type}" value="${escape(a[k])}" maxlength="${k === 'citation' ? 2000 : 120}" placeholder="${escape(placeholder)}"${['channel', 'model', 'mode', 'region'].includes(k) ? ` list="list-${k}"` : ''}></label>`;
+      const area = (k, title, placeholder) =>
+        `<label>${title}<textarea data-side="${side}" data-key="${k}" maxlength="${k === 'note' ? 2000 : 4000}" rows="2" placeholder="${escape(placeholder)}">${escape(a[k])}</textarea></label>`;
+      const open = !a.channel?.trim() || !a.date || (ai && !(a.model && a.mode && a.region));
+      return `<div class="cell"><h3 class="only-narrow">${n[side]}</h3><div data-findings="${side}"></div>
+        <details ${open ? 'open' : ''}><summary>${ai ? '采样条件' : '稿件信息'}<span data-meta="${side}"></span></summary>
+        ${ai && side === 'after' ? '<p class="muted">按这次实际情况填写。与初测不同会标为不可比。</p>' : ''}
+        <div class="pair">${field('channel', n.channel, ai ? '元宝 App' : '产品页')}${field('date', '记录日期', '', 'date')}</div>
+        ${ai ? `${field('model', '模型及版本', '平台没显示就填 未知')}<div class="pair">${field('mode', '检索模式', '联网')}${field('region', '地区', '江苏')}</div>` : ''}</details>
+        ${
+          ai
+            ? `<details><summary>回答附带的引用<span data-cite="${side}"></span></summary>
+        <p class="muted" data-citehelp="${side}"></p>
+        ${field('citation', '实际引用的网址或编号', '没有引用就留空')}${area('excerpt', '打开来源后看到的原句', '只抄实际见到的文字')}</details>`
+            : ''
+        }
+        <details ${a.note ? 'open' : ''}><summary>人工复核备注<span data-note="${side}"></span></summary>${area('note', '判断和依据', '会写进报告，不改变规则判定')}</details></div>`;
+    };
+    $('details').innerHTML =
+      `<div class="cell"><h3>下一步</h3><div id="next"></div></div>` +
+      fields('before') +
+      (pair ? fields('after') : '') +
+      lists;
+    drawResults();
+  }
+
+  const unclear = ['CONTEXT', 'SCOPE', 'SUBJECT', 'UNIT'];
+  // One matrix cell. `soft` sentences contain the words, but their meaning needs a person.
+  function facts(c, side, result) {
+    if (!result) return null;
+    const { own, all } = relevant(c, c[side].text, result);
+    if (!own.length) return { own, all };
+    const soft = own.every((t) =>
+      result.findings.some((f) => f.sentence === t.sentence && unclear.includes(f.code)),
+    );
+    const cell = (test, bad) => {
+      const hit = own.filter(test).length;
+      if (hit === own.length) return soft ? ['ask', '出现了，待判断'] : ['ok', '保留'];
+      if (hit) return ['part', `${own.length} 句里 ${own.length - hit} 句没有`];
+      return [soft ? 'ask' : 'bad', bad];
+    };
+    const changed = [...new Set(own.flatMap((t) => t.different))];
+    const value = cell((t) => t.value, '没有出现');
+    return {
+      own,
+      all,
+      soft,
+      changed,
+      subject: cell((t) => t.subject, '没有写明'),
+      value: changed.length ? [soft ? 'ask' : 'bad', '写成 ' + changed.join('、')] : value,
+      conditions: c.conditions.map((_, i) => cell((t) => t.conditions[i], '漏掉')),
+      forbidden: c.forbidden.map((_, i) => {
+        const words = [...new Set(own.flatMap((t) => t.forbidden[i]))];
+        return words.length
+          ? [soft ? 'ask' : 'bad', '出现「' + words.join('」「') + '」' + (soft ? '，待判断' : '')]
+          : ['calm', '没有出现'];
+      }),
+    };
+  }
+  const icon = { ok: '✓', bad: '✕', part: '！', ask: '？', calm: '–', none: '' };
+  function drawMatrix(c, cells) {
+    const sides = c.after ? ['before', 'after'] : ['before'];
+    const n = names(c);
+    const show = (value) => {
+      const [kind, text] = value || ['none', '—'];
+      return `<td class="${kind}"><i aria-hidden="true">${icon[kind]}</i>${escape(text)}</td>`;
+    };
+    const row = (role, title, group, pick) => {
+      const [first, ...rest] = alternatives(group);
+      return `<tr><th scope="row"><span class="role ${role}">${title}</span><span class="term">${escape(first)}${rest.length ? `<small>或 ${escape(rest.join('、'))}</small>` : ''}</span></th>${sides.map((s) => show(cells[s]?.own.length ? pick(cells[s]) : null)).join('')}</tr>`;
+    };
+    $('matrix').innerHTML =
+      `<table><colgroup><col class="ruleCol">${sides.map(() => '<col>').join('')}</colgroup><thead><tr><th scope="col">规则</th>${sides.map((s) => `<th scope="col">${n[s]}</th>`).join('')}</tr></thead><tbody>${row('subject', '主体', c.subject, (f) => f.subject)}${row('value', '核对值', c.value, (f) => f.value)}${c.conditions.map((t, i) => row('condition', '条件', t, (f) => f.conditions[i])).join('')}${c.forbidden.map((t, i) => row('forbidden', '冲突', t, (f) => f.forbidden[i])).join('')}</tbody></table>`;
+  }
+  // The engine does not read Chinese numerals or unlisted units. Say so when it is the likely cause.
+  function nearMiss(c, f) {
+    const need = Math.max(1, Math.ceil(c.conditions.length / 2));
+    const hit = f?.all?.find((t) => t.subject && !t.value && t.conditions.filter(Boolean).length >= need);
+    return hit
+      ? `有一句提到了主体和 ${hit.conditions.filter(Boolean).length} 个条件，但没找到「${alternatives(c.value)[0]}」。数值可能被改掉，或用了汉字数字、别的单位。请人工看这一句。`
+      : '';
+  }
+  function sentenceFor(c, result, f) {
+    if (result.status === 'aligned') return '主体、核对值和全部条件都在同一句里。';
+    if (result.status === 'absent')
+      return nearMiss(c, f) || '没找到目标承诺。这不代表已经改对，请检查同义写法和单位。';
+    if (result.findings.some((x) => x.code === 'EVIDENCE')) return '核准原话或规则有问题，先处理依据。';
+    if (result.status === 'review') {
+      const why = {
+        CONTEXT: '可能含否定、疑问、引述或条件反转',
+        SCOPE: '含对比、区间或多组数值',
+        SUBJECT: '没有写明指的是哪个主体',
+        UNIT: f.changed.length ? `出现 ${f.changed.join('、')}，看不出是不是同一指标` : '数值的符号或单位对不上',
+      };
+      const codes = new Set(result.findings.map((x) => x.code));
+      const reasons = unclear.filter((k) => codes.has(k)).map((k) => why[k]);
+      return `${reasons.join('；') || '规则无法确定含义'}。需要人工判断。`;
+    }
+    const parts = [];
+    const lost = c.conditions.filter((_, i) => ['bad', 'part', 'ask'].includes(f.conditions[i][0]));
+    const listed = result.findings.some((x) => x.code === 'MISSING');
+    if (f.changed.length) parts.push(`把 ${alternatives(c.value)[0]} 写成了 ${f.changed.join('、')}`);
+    if (listed && lost.length) parts.push(`漏了${lost.map((t) => alternatives(t)[0]).join('、')}`);
+    const words = [...new Set(f.own.flatMap((t) => t.forbidden.flat()))];
+    if (words.length) parts.push(`出现冲突说法「${words.join('」「')}」`);
+    return parts.join('，') + '。';
+  }
+  function comparisonNote(c, cmp) {
+    const n = names(c);
+    if (cmp.reasons.length)
+      return (
+        cmp.reasons
+          .map((r) =>
+            c.kind === 'draft'
+              ? r.replace('初测', '初稿').replace('复测', '改稿').replace('入口', '发布位置')
+              : r,
+          )
+          .join('，') + '。这组不计改善。'
+      );
+    if (cmp.state === 'lost') return `${n.after}里没找到原承诺，不能算改好。`;
+    return c.kind === 'answer' ? '只比较两次回答的文字。' : '只比较两版稿件，不代表 AI 搜索效果。';
+  }
+  function drawResults() {
+    const c = current(),
+      n = names(c),
+      r = preview(c);
+    const sides = c.after ? ['before', 'after'] : ['before'];
+    const cells = {};
+    for (const side of sides) {
+      const res = r[side],
+        a = c[side],
+        missing = gaps(a, c);
+      cells[side] = facts(c, side, res);
+      drawMirror(side, cells[side]);
+      $('texts').querySelector(`[data-tag=${side}]`).innerHTML = res ? tag(res.status) : '';
+      const notes = (res?.findings || []).filter(
+        (f) =>
+          f.code !== 'ABSENT' &&
+          (unclear.includes(f.code) || f.code === 'EVIDENCE' || cells[side].own.length > 1),
+      );
+      const shown = notes.slice(0, 6);
+      $('details').querySelector(`[data-findings=${side}]`).innerHTML =
+        (missing.length && res
+          ? `<p class="todo">还要补${escape(missing.join('、'))}，才能计入报告。</p>`
+          : '') +
+        shown
+          .map(
+            (f) =>
+              `<p class="finding ${f.code === 'EVIDENCE' || unclear.includes(f.code) ? 'review' : 'risk'}">${escape(f.message)}${f.sentence && f.code !== 'EVIDENCE' && cells[side].own.length > 1 ? `<q>${escape(f.sentence)}</q>` : ''}</p>`,
+          )
+          .join('') +
+        (notes.length > shown.length
+          ? `<p class="muted">另有 ${notes.length - shown.length} 条，见导出报告。</p>`
+          : '');
+      const put = (name, text) => {
+        const el = $('details').querySelector(`[data-${name}=${side}]`);
+        if (el) el.textContent = text;
+      };
+      put(
+        'meta',
+        [a.channel, a.date, ...(c.kind === 'answer' ? [a.model, a.mode, a.region] : [])]
+          .filter(Boolean)
+          .join(' · ') || '待填写',
+      );
+      put('cite', res ? cite[res.citation] : a.citation ? '已填写' : cite.none);
+      put('citehelp', citeHelp[res?.citation || 'none']);
+      put('note', a.note?.trim() ? '已填写' : '');
+    }
+    drawMatrix(c, cells);
+    drawVerdict(c, n, r, cells);
+    drawNext(c, n, r);
+  }
+  function drawVerdict(c, n, r, cells) {
+    const side = r.after ? 'after' : 'before';
+    const latest = r[side];
+    let html;
+    if (r.error) html = `<p>${escape(r.error)}</p>`;
+    else if (!latest) html = `<p>粘贴${n.text}后，立即显示判定。</p>`;
+    else {
+      const cmp = r.comparison;
+      const paired = r.before && r.after;
+      html = `<p class="says ${latest.status}"><b>${status[latest.status]}</b><span>${escape(sentenceFor(c, latest, cells[side]))}</span></p>`;
+      if (paired && cmp)
+        html += `<p class="change ${cmp.state}"><b>${shift[cmp.state]}</b><span>${n.before}${status[r.before.status]}，${n.after}${status[r.after.status]}。${escape(comparisonNote(c, cmp))}</span></p>`;
+    }
+    // Rewriting identical text would make screen readers repeat it on every keystroke.
+    if ($('verdict').dataset.html !== html) {
+      $('verdict').dataset.html = html;
+      $('verdict').innerHTML = html;
+    }
+  }
+  function drawNext(c, n, r) {
+    const latest = r.after || r.before;
+    const ai = c.kind === 'answer';
+    const s = latest?.status;
+    const bad = latest?.findings.some((f) => f.code === 'EVIDENCE');
+    const lead = !s
+      ? '先粘贴一段待核对的文字。'
+      : bad
+        ? '回到规则，检查原句、出处和有效期。规则修好前，每个样本都会转人工。'
+        : s === 'risk'
+          ? ai
+            ? '保留这句错误原文。修订自己的公开资料后，用同一个问题重测。'
+            : '对照原话补回条件，去掉冲突说法，再请业务负责人确认。'
+          : s === 'review'
+            ? '人工读一遍上下文，把判断写进复核备注。确认前先别对外承诺。'
+            : s === 'absent'
+              ? '保留这次结果。若只是换了写法，把等价写法补进规则。'
+              : '发布前再核对主体归属、资料时效和没写进规则的限制。';
+    const buttons = [];
+    if (bad || s === 'absent') buttons.push(['edit', '编辑规则', bad]);
+    if (!c.after && s && s !== 'aligned')
+      buttons.push(
+        ai ? ['again', '添加复测', false] : ['rewrite', '用原话起草改稿', s === 'risk'],
+      );
+    if (s) buttons.push(['brief', '复制核对结论', false]);
+    const html =
+      `<p>${lead}</p><div class="actions">` +
+      buttons
+        .map(([k, label, main]) => `<button data-do="${k}"${main ? ' class="primary"' : ''}>${label}</button>`)
+        .join('') +
+      '</div>';
+    // Keep the buttons in place while typing so a click or focus is not lost.
+    if ($('next').dataset.html !== html) {
+      $('next').dataset.html = html;
+      $('next').innerHTML = html;
+    }
+  }
+  function brief(c) {
+    const n = names(c),
+      r = preview(c);
+    const lines = [
+      c.question,
+      `核准原话：${c.quote}（${[c.heading, c.source].filter(Boolean).join(' · ')}）`,
+    ];
+    for (const side of ['before', 'after']) {
+      if (!r[side]) continue;
+      const a = c[side];
+      const where = [a.channel, a.date, ...(c.kind === 'answer' ? [a.model, a.mode, a.region] : [])];
+      lines.push(
+        '',
+        `${n[side]}（${where.filter(Boolean).join(' · ') || '采样信息待填'}）：${a.text.trim()}`,
+        `判定：${status[r[side].status]}。${sentenceFor(c, r[side], facts(c, side, r[side]))}`,
+      );
+      if (c.kind === 'answer') lines.push(`引用：${cite[r[side].citation]}`);
+      if (a.note?.trim()) lines.push(`人工备注：${a.note.trim()}`);
+    }
+    if (r.before && r.after && r.comparison)
+      lines.push('', `前后对比：${shift[r.comparison.state]}。${comparisonNote(c, r.comparison)}`);
+    lines.push('', '由 GeoClause 按登记规则核对文字，未联网核实来源。');
+    return lines.join('\n');
+  }
+  async function toClipboard(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const t = document.createElement('textarea');
+      t.value = text;
+      document.body.append(t);
+      t.select();
+      const ok = document.execCommand('copy');
+      t.remove();
+      if (!ok) return notify('浏览器没有允许复制。');
+    }
+    notify('已复制，含原文。发送前请脱敏。');
+  }
+  function render() {
+    states = input.cases.map(stateOf);
+    drawState();
+    drawList();
+    drawSheet();
+  }
+  function touch() {
+    dirty = true;
+    drawState();
   }
   function use(data, demo = false) {
     GeoClause.validate(data, { allowIncomplete: true });
     input = data;
-    selected = 0;
-    side = data.cases[0].after ? 'after' : 'before';
     example = demo;
     dirty = false;
+    savedOnce = !demo;
+    selected = 0;
+    filter = 'all';
+    $('search').value = '';
     render();
   }
-  function select(i) {
-    selected = i;
-    side = current().after ? 'after' : 'before';
-    render();
-    $('cases')
-      .querySelector('[aria-current=true]')
-      ?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+
+  /* Rule editor */
+  const form = $('ruleForm');
+  const listNames = ['conditions', 'forbidden'];
+  const plainFields = ['question', 'source', 'heading', 'quote', 'value', 'subject', 'validUntil'];
+  // Chinese IMEs produce a full-width bar. Store the documented separator.
+  const tidy = (s) =>
+    s
+      .replace(/｜/g, '|')
+      .split('|')
+      .map((t) => t.trim())
+      .join('|')
+      .replace(/^\|+|\|+$/g, '');
+  const rows = (k) => [...$(k).querySelectorAll('input')];
+  function addRow(k, value = '', focus = false) {
+    if (rows(k).length >= 16) return notify('每题最多 16 条。');
+    const div = document.createElement('div');
+    div.className = 'termRow';
+    div.innerHTML = `<input maxlength="160" aria-label="${k === 'conditions' ? '条件' : '冲突说法'}" placeholder="${k === 'conditions' ? '现货|在库品' : '到货|送达'}"><span class="hit"></span><button type="button" class="plain" aria-label="移除这一条">×</button>`;
+    const field = div.querySelector('input');
+    field.value = value;
+    $(k).append(div);
+    if (focus) field.focus();
   }
-  function inspect(c) {
-    try {
-      return GeoClause.audit({ version: 1, cases: [c] }).results[0];
-    } catch (e) {
-      return { error: e.message };
-    }
+  function readRule() {
+    const f = form.elements;
+    const c = { kind: f.kind.value };
+    for (const k of plainFields) c[k] = f[k].value.trim();
+    c.subject = tidy(c.subject);
+    c.value = tidy(c.value);
+    for (const k of listNames)
+      c[k] = rows(k)
+        .map((i) => tidy(i.value))
+        .filter(Boolean);
+    return c;
   }
-  function drawList() {
-    $('project').textContent = example ? '虚构示例' : '我的项目';
-    const counts = { risk: 0, review: 0, aligned: 0, absent: 0, incomplete: 0 };
-    const colors = ['#c65536', '#dcac4e', '#27836a', '#9cacab', '#e2e8e6'];
-    const x = $('cases').scrollLeft,
-      y = $('cases').scrollTop;
-    $('cases').innerHTML = input.cases
-      .map((c, i) => {
-        const r = inspect(c);
-        const k = (r.after || r.before)?.status || 'incomplete';
-        counts[k]++;
-        return `<button class="item" data-index="${i}" aria-current="${i === selected}"><span class="line"><span class="qid">${escape(c.id)}</span>${tag(k)}</span><span class="clip">${escape(c.question)}</span></button>`;
-      })
-      .join('');
-    $('cases').scrollLeft = x;
-    $('cases').scrollTop = y;
-    let pos = 0;
-    const n = input.cases.length;
-    const track = Object.values(counts)
-      .map((v, i) => {
-        const r = `<rect x="${pos}" y="0" width="${v}" height="1" fill="${colors[i]}"/>`;
-        pos += v;
-        return r;
-      })
-      .join('');
-    $('summary').innerHTML =
-      `共 ${n} 项 · 最新结果<div class="track"><svg viewBox="0 0 ${n} 1" preserveAspectRatio="none" aria-hidden="true">${track}</svg></div><span>风险 ${counts.risk}　待复核 ${counts.review}　齐全 ${counts.aligned}<br>未识别 ${counts.absent}　待填写 ${counts.incomplete}</span>`;
-    $('remove').disabled = n <= 1;
-    $('add').disabled = $('copycase').disabled = n >= 300;
+  const snapshot = () => JSON.stringify([readRule(), form.elements.text.value]);
+  // Suggestions only quote or contrast words in the approved sentence. The user accepts each one.
+  function suggestions(c) {
+    const q = c.quote;
+    const taken = [c.subject, c.value, ...c.conditions, ...c.forbidden].flatMap(alternatives);
+    const list = [];
+    const offer = (k, word) => {
+      if (word && !alternatives(word).some((w) => taken.includes(w)) && !list.some((x) => x[1] === word))
+        list.push([k, word]);
+    };
+    if (!c.subject) offer('subject', /^([^，。、的\s]{2,14})的/.exec(q)?.[1]);
+    if (!c.value)
+      offer(
+        'value',
+        /\d[\d,.]*\s*(?:个?工作日|自然日|小时|分钟|天|周|个月|年|万?元(?:\/[\u4e00-\u9fff])?|件|台|套|个|箱|片|只|本|吨|公斤|千克|kg|毫米|厘米|米|mm|cm|%|％|℃|摄氏度)/i.exec(
+          q,
+        )?.[0],
+      );
+    offer('conditions', /(?:在|自|于|，)([\u4e00-\u9fff]{2,6}后)/.exec(q)?.[1]);
+    for (const m of q.matchAll(
+      /不含税|含税|现货|在库品|最快|最迟|最长|最高|最低|最多|至少|不低于|不超过|每款|单款|起订|标准款|常规款|整托|自提|在保|保修期内|发货|发出|出厂|送达|到货|签收/g,
+    ))
+      offer('conditions', m[0]);
+    if (/发货|发出|出厂/.test(q)) offer('forbidden', '到货|送达|签收');
+    if (/最快|最高|最多|最长/.test(q)) offer('forbidden', '保证|一定');
+    if (/每款|单款/.test(q)) offer('forbidden', '混款|合计');
+    if (/保修|在保|质保/.test(q)) offer('forbidden', '终身');
+    return list
+      .filter(([k, w]) => k !== 'forbidden' || !alternatives(w).some((t) => q.includes(t)))
+      .slice(0, 10);
   }
-  function evidence(c) {
-    $('label').innerHTML =
-      `<span class="qid">${escape(c.id)}</span> / ${c.kind === 'answer' ? 'AI 搜索回答' : '自有文案'}${example ? ' · 演示' : ''}`;
-    $('question').textContent = c.question;
-    $('quote').textContent = c.quote;
-    $('source').textContent = [c.heading, c.source].filter(Boolean).join(' · ');
-    $('expiry').textContent = c.validUntil ? '有效期至 ' + c.validUntil : '';
-    const word = (t, style = '') =>
-      `<span class="term ${style}">${escape(t.replaceAll('|', ' / '))}</span>`;
-    $('terms').innerHTML =
-      '核对 ' +
-      word(c.subject) +
-      word(c.value, 'value') +
-      (c.conditions.length ? '需保留 ' + c.conditions.map((t) => word(t)).join('') : '') +
-      (c.forbidden.length ? '避免 ' + c.forbidden.map((t) => word(t, 'badword')).join('') : '');
+  function put(k, word) {
+    if (listNames.includes(k)) {
+      const blank = rows(k).find((i) => !i.value.trim());
+      if (blank) blank.value = word;
+      else addRow(k, word);
+    } else form.elements[k].value = word;
+    checkRule();
   }
-  function drawEntry(c) {
-    const a = c[side],
-      ai = c.kind === 'answer';
-    const field = (k, title, placeholder = '', type = 'text') =>
-      `<label>${title}<input data-key="${k}" type="${type}" value="${escape(a[k])}" maxlength="${k === 'citation' ? 2000 : 120}" placeholder="${escape(placeholder)}"></label>`;
-    const area = (k, title, rows, placeholder) =>
-      `<label>${title}<textarea ${k === 'text' ? 'id="sampleText"' : ''} data-key="${k}" maxlength="${k === 'text' ? 16000 : k === 'note' ? 2000 : 4000}" rows="${rows}" placeholder="${escape(placeholder)}">${escape(a[k])}</textarea></label>`;
-    $('entry').innerHTML =
-      `<div class="row"><div class="tabs"><button data-side="before" aria-pressed="${side === 'before'}">${ai ? '初测' : '初稿'}</button>${c.after ? `<button data-side="after" aria-pressed="${side === 'after'}">${ai ? '复测' : '改稿'}</button>` : ''}</div>
-      ${c.after ? `<button class="quiet" id="drop">移除${ai ? '复测' : '改稿'}</button>` : `<button class="quiet" id="again">＋ 添加${ai ? '复测' : '改稿'}</button>`}</div>
-      ${area('text', ai ? 'AI 回答原文' : '待审文案', 3, '粘贴真实原句，保留标点和上下文')}
-      ${ai && side === 'after' ? `<p class="muted">请独立填写本次采样条件。初测记录为 ${escape([c.before.channel, c.before.model, c.before.mode, c.before.region].map((s) => s || '未知').join(' · '))}。</p>` : ''}
-      <div class="pair">${field('channel', ai ? '平台与入口' : '发布位置', ai ? '如 元宝 App' : '如 产品页')}${field('date', '记录日期', '', 'date')}</div>
-      ${
-        ai
-          ? `<details ${!a.model || !a.mode || !a.region ? 'open' : ''}><summary>采样条件 · <span id="config"></span></summary>
-      ${field('model', '模型及版本', '平台未披露时填未知')}
-      <div class="pair">${field('mode', '检索模式', '如 联网')}${field('region', '地区', '如 江苏')}</div></details>
-      <details ${a.citation ? 'open' : ''}><summary>回答附带的引用</summary>${field('citation', '实际引用地址或来源编号', '无引用请留空')}
-      ${area('excerpt', '打开来源后看到的原句', 2, '只填实际见到的原文，勿从依据补写')}</details>`
-          : ''
+  function checkRule() {
+    const c = readRule();
+    const parts = GeoClause.trace(c, c.quote);
+    const title = c.heading ? GeoClause.trace(c, c.heading) : [];
+    const hit = (el, filled, ok, yes = '原句里有', no = '原句里没有') => {
+      el.textContent = filled && c.quote ? (ok ? yes : no) : '';
+      el.className = 'hit ' + (ok ? 'good' : 'wrong');
+    };
+    const okSubject = [...parts, ...title].some((t) => t.subject);
+    const okValue = parts.some((t) => t.value);
+    hit(form.querySelector('[data-hit=subject]'), c.subject, okSubject);
+    hit(form.querySelector('[data-hit=value]'), c.value, okValue);
+    let wrong = 0;
+    for (const k of listNames)
+      for (const field of rows(k)) {
+        const group = tidy(field.value);
+        const found = GeoClause.trace({ conditions: [group] }, c.quote).some((t) => t.conditions[0]);
+        const ok = k === 'conditions' ? found : !found;
+        hit(field.nextElementSibling, group, ok, k === 'conditions' ? '原句里有' : '', k === 'conditions' ? '原句里没有' : '原句里就有');
+        if (group && !ok) wrong++;
       }
-      <details ${a.note ? 'open' : ''}><summary>人工复核备注</summary>${area('note', '复核依据或修订记录', 2, '随报告保留，不覆盖规则判定')}</details>`;
-  }
-  function results() {
-    const c = current(),
-      r = inspect(c),
-      a = c[side];
-    const [first, last] = c.kind === 'answer' ? ['初测', '复测'] : ['初稿', '改稿'];
-    if ($('config'))
-      $('config').textContent = [a.model, a.mode, a.region].filter(Boolean).join(' · ') || '待补';
-    $('comparison').innerHTML = '';
-    if (r.error) {
-      $('result').innerHTML =
-        `<h3>补全样本后自动核对</h3><div class="finding review">${escape(r.error.replace('第 1 项 ', '').replace('.text', '原文').replace('.date', '日期').replace('.channel', '入口'))}</div><p class="muted">每条记录都需填写原文、日期和入口。可先保存未完成的项目，补齐后再导出报告。</p>`;
-      return;
+    const labels = { subject: '主体', value: '核对值', conditions: '条件', forbidden: '冲突' };
+    const list = suggestions(c);
+    $('suggest').innerHTML = list.length
+      ? '<span class="muted">可能要登记，点一下加入</span>' +
+        list
+          .map(
+            ([k, w]) =>
+              `<button type="button" class="chip" data-suggest="${k}" data-word="${escape(w)}"><small>${labels[k]}</small>${escape(w.replaceAll('|', ' / '))}</button>`,
+          )
+          .join('')
+      : '';
+    const need = [
+      ['question', '采购问题'],
+      ['quote', '原句'],
+      ['source', '出处'],
+      ['subject', '主体'],
+      ['value', '核对值'],
+    ].filter(([k]) => !c[k]);
+    let message = '',
+      tone = '';
+    if (need.length) message = '还差' + need.map((t) => t[1]).join('、');
+    else if (parts.length > 1) {
+      message = `原句有 ${parts.length} 句，请只留一句。否则样本都会转人工。`;
+      tone = 'review';
+    } else if (!okSubject || !okValue || wrong) {
+      message = '有词和原句对不上。现在保存，样本都会转人工。';
+      tone = 'review';
+    } else {
+      try {
+        const probe = { ...c, id: 'x', kind: 'draft', before: { text: c.quote, channel: '草稿', date: today() } };
+        const found = GeoClause.audit({ version: 1, cases: [probe] }).results[0].before;
+        const block = found.findings.find((f) => f.code === 'EVIDENCE');
+        message = !block
+          ? c.conditions.length
+            ? '规则与原句吻合。'
+            : '规则与原句吻合，但还没登记条件，漏掉限定时不会提醒。'
+          : /过期/.test(block.message)
+            ? '依据已过有效期，今天的样本会转人工。'
+            : /可定位/.test(block.message)
+              ? '出处无法回查，样本会转人工。'
+              : '原句含否定、对比或多组数值，样本会转人工。';
+        tone = block ? 'review' : c.conditions.length ? 'aligned' : '';
+      } catch (e) {
+        message = e.message.replace(/^第 1 项 /, '');
+        tone = 'risk';
+      }
     }
-    const t = r[side];
-    const findings = t.findings
-      .slice(0, 8)
-      .map(
-        (f) => `<div class="finding ${t.status}"><b>${reason[f.code] || '需复核'}</b>${escape(f.message)}
-      ${f.sentence && f.sentence !== a.text && f.code !== 'EVIDENCE' ? `<div class="sentence">↳ ${escape(f.sentence)}</div>` : ''}</div>`,
-      )
-      .join('');
-    const note =
-      t.status === 'risk'
-        ? '按依据恢复适用范围与单位，再请业务负责人复核。' +
-          (c.kind === 'answer'
-            ? '把错误原句留作样本，修订公开资料后用原问题重测。'
-            : '把下方依据与上下文核对后再用，先确认是否允许公开。')
-        : t.status === 'review'
-          ? '请人工核对主体、数字和适用范围，核对完成前暂缓承诺。'
-          : t.status === 'absent'
-            ? '保留这次未识别的结果。检查同义写法和单位，再决定是否补充回答。'
-            : '本句命中了条件。请再核对主体归属、事实真伪及原件中未写入规则的限制。';
-    $('result').innerHTML =
-      `<div class="row"><h2 class="status ${t.status}">${status[t.status]}</h2><span class="muted">${side === 'before' ? first : last} · ${t.sentences.length} 句相关</span></div>
-      ${findings || '<div class="finding aligned">主体、核对值与必备条件同句出现，未发现登记的冲突词。</div>'}
-      ${t.findings.length > 8 ? '<p class="muted">其余 ' + (t.findings.length - 8) + ' 条见导出报告。</p>' : ''}
-      ${c.kind === 'answer' ? `<div class="tip"><b>引用核对 · ${cite[t.citation]}</b>${t.citation === 'matched' ? '登记的出处与原句吻合，仍需判断回答是否曲解原文。' : '请核对回答实际引用的页面和完整原句。仅出现链接无法确认支持关系。'}</div>` : ''}
-      <div class="tip"><b>处理建议</b>${note}</div>${t.status === 'risk' && c.kind === 'draft' ? `<div class="tip"><b>改稿参考 · 原句</b>${escape(c.quote)}</div>` : ''}`;
-    const cmp = r.comparison;
-    if (r.after)
-      $('comparison').innerHTML =
-        `<div class="diff ${cmp.state}"><b>${shift[cmp.state]}</b>${first} ${tag(r.before.status)} → ${last} ${tag(r.after.status)}</div><p class="muted">${escape(cmp.reasons.length ? cmp.reasons.join('，') + '。这组不计改善。' : cmp.state === 'lost' ? '新样本未识别到原承诺，不能认定已修正。' : c.kind === 'answer' ? '按登记条件比较两次回答的文字，引用情况另看。' : '只比较两版稿件，尚未测量 AI 搜索效果。')}</p>`;
+    $('ruleCheck').textContent = message;
+    $('ruleCheck').className = tone;
+    return need;
   }
-  function render() {
-    drawList();
-    evidence(current());
-    drawEntry(current());
-    results();
+  function editor(action) {
+    editing = action;
+    form.reset();
+    for (const k of listNames) $(k).replaceChildren();
+    $('editorTitle').textContent = {
+      new: '新建项目',
+      add: '新增核对项',
+      edit: '编辑规则',
+      copy: '复制规则到新问题',
+    }[action];
+    $('scopeNotice').hidden = action !== 'edit';
+    $('firstText').hidden = action === 'edit';
+    for (const radio of form.elements.kind) radio.disabled = action === 'edit';
+    const c = current();
+    if (action === 'edit' || action === 'copy') {
+      form.elements.kind.value = c.kind;
+      for (const k of plainFields) form.elements[k].value = c[k] || '';
+      for (const k of listNames) c[k].forEach((t) => addRow(k, t));
+    } else if (action === 'add') form.elements.kind.value = c.kind;
+    for (const k of listNames) if (!rows(k).length) addRow(k);
+    $('headingBox').open = Boolean(form.elements.heading.value);
+    $('picked').textContent = '先在原句里选字';
+    checkRule();
+    formStart = snapshot();
+    $('rules').showModal();
+    $('rules').querySelector('.dialogBody').scrollTop = 0;
+    form.elements.question.focus();
+    if (action === 'copy') form.elements.question.select();
   }
+  function closeEditor() {
+    if (snapshot() === formStart) return $('rules').close();
+    ask('放弃这次填写？', '规则里的改动还没有应用。', [
+      { label: '继续填写', primary: true },
+      { label: '放弃', run: () => $('rules').close() },
+    ]);
+  }
+  const selection = () => {
+    const q = form.elements.quote;
+    return q.value.slice(q.selectionStart, q.selectionEnd).trim();
+  };
+  const showPicked = () => {
+    const word = selection();
+    $('picked').textContent = word ? `「${word.length > 12 ? word.slice(0, 12) + '…' : word}」` : '先在原句里选字';
+  };
+  for (const name of ['select', 'keyup', 'mouseup']) form.elements.quote.addEventListener(name, showPicked);
+  form.addEventListener('input', checkRule);
+  form.addEventListener('keydown', (e) => {
+    if (e.isComposing || e.target.tagName !== 'INPUT' || e.key !== 'Enter') return;
+    // Enter moves on inside the term lists and never submits a half-finished rule.
+    e.preventDefault();
+    const list = e.target.closest('.terms');
+    if (list && e.target.value.trim()) addRow(list.id, '', true);
+  });
+  form.addEventListener('paste', (e) => {
+    const list = e.target.closest?.('.terms');
+    const text = e.clipboardData?.getData('text') || '';
+    if (!list || !/\n/.test(text.trim())) return;
+    e.preventDefault();
+    for (const line of text.split(/\r?\n/)) if (line.trim()) put(list.id, line.trim());
+  });
+  form.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.pick) {
+      const word = selection();
+      if (!word) return form.elements.quote.focus();
+      put(b.dataset.pick, word);
+    } else if (b.dataset.suggest) put(b.dataset.suggest, b.dataset.word);
+    else if (b.dataset.row) addRow(b.dataset.row, '', true);
+    else if (b.closest('.termRow')) {
+      b.closest('.termRow').remove();
+      checkRule();
+    }
+  });
+  $('editorCancel').onclick = closeEditor;
+  $('rules').addEventListener('cancel', (e) => {
+    e.preventDefault();
+    closeEditor();
+  });
   function newId() {
     const ids = new Set(input.cases.map((c) => c.id.normalize('NFKC').toUpperCase().replace(/\s/g, '')));
     let n = 1;
     while (ids.has('Q' + n)) n++;
     return 'Q' + n;
   }
-  function editor(action) {
-    editing = action;
-    const form = $('ruleForm');
-    form.reset();
-    $('editorTitle').textContent = {
-      new: '开始新项目',
-      add: '新增核对项',
-      edit: '编辑核对规则',
-      copy: '复制规则到新问题',
-    }[action];
-    $('scopeNotice').hidden = action !== 'edit';
-    $('editorError').textContent = '';
-    form.elements.kind.disabled = action === 'edit';
-    if (action === 'edit' || action === 'copy') {
-      const c = current();
-      for (const k of [
-        'kind',
-        'subject',
-        'question',
-        'source',
-        'heading',
-        'quote',
-        'value',
-        'validUntil',
-        'conditions',
-        'forbidden',
-      ]) {
-        form.elements[k].value = Array.isArray(c[k]) ? c[k].join('\n') : c[k] || '';
-      }
-    }
-    $('rules').showModal();
-  }
-  $('ruleForm').onsubmit = (e) => {
+  form.onsubmit = (e) => {
     e.preventDefault();
-    const f = e.currentTarget.elements;
-    const v = (k) => f[k].value.trim();
-    const lines = (k) =>
-      v(k)
-        .split(/\r?\n/)
-        .map((t) => t.trim())
-        .filter(Boolean);
+    const need = checkRule();
+    if (need.length) {
+      form.elements[need[0][0]].focus();
+      $('ruleCheck').className = 'risk';
+      return;
+    }
+    const rule = readRule();
     const fresh = editing !== 'edit';
     const c = fresh
       ? {
           id: editing === 'new' ? 'Q1' : newId(),
-          before: { text: '', date: today(), channel: v('kind') === 'draft' ? '文案草稿' : '' },
+          before: {
+            text: form.elements.text.value,
+            date: today(),
+            channel: rule.kind === 'draft' ? '文案草稿' : '',
+          },
         }
       : copy(current());
-    for (const k of ['kind', 'subject', 'question', 'source', 'heading', 'quote', 'value', 'validUntil'])
-      c[k] = v(k);
-    c.conditions = lines('conditions');
-    c.forbidden = lines('forbidden');
+    Object.assign(c, rule);
+    if (!fresh) c.kind = current().kind;
     const probe = { ...c, before: { text: c.quote, channel: '草稿', date: today() } };
     delete probe.after;
     try {
       GeoClause.validate({ version: 1, cases: [probe] });
     } catch (err) {
-      $('editorError').textContent = err.message;
+      $('ruleCheck').textContent = err.message.replace(/^第 1 项 /, '');
+      $('ruleCheck').className = 'risk';
       return;
     }
     if (editing === 'new') {
       input = { version: 1, cases: [c] };
       selected = 0;
       example = false;
+      savedOnce = false;
     } else if (fresh) {
       input.cases.push(c);
       selected = input.cases.length - 1;
     } else input.cases[selected] = c;
+    if (fresh) filter = 'all';
     dirty = true;
     $('rules').close();
-    if (fresh) side = 'before';
     render();
-    if (fresh) $('sampleText').focus();
+    if (fresh) focusText('before');
   };
-  $('entry').oninput = (e) => {
-    const k = e.target.dataset.key;
-    if (!k) return;
-    current()[side][k] = e.target.value;
-    dirty = true;
-    results();
-    clearTimeout(drawTimer);
-    drawTimer = setTimeout(drawList, 160);
-  };
-  let drawTimer;
-  $('entry').onclick = (e) => {
-    if (e.target.dataset.side) {
-      side = e.target.dataset.side;
-      drawEntry(current());
-      results();
-    }
-    if (e.target.id === 'again') {
-      const c = current();
-      if (inspect(c).error) {
-        notify('请先补全第一条记录。');
-        return;
-      }
-      c.after =
-        c.kind === 'answer'
-          ? { text: '', date: today(), channel: '' }
-          : { ...c.before, text: '', date: today() };
-      delete c.after.excerpt;
-      delete c.after.citation;
-      delete c.after.note;
-      side = 'after';
-      dirty = true;
+
+  /* Sheet events */
+  const focusText = (side) => $('texts').querySelector(`textarea[data-side=${side}]`)?.focus();
+  let listTimer;
+  $('sheet').addEventListener('input', (e) => {
+    const { side, key } = e.target.dataset;
+    if (!key) return;
+    current()[side][key] = e.target.value;
+    touch();
+    drawResults();
+    const i = selected;
+    clearTimeout(listTimer);
+    listTimer = setTimeout(() => {
+      if (!input.cases[i]) return;
+      states[i] = stateOf(input.cases[i]);
+      drawList();
+    }, 160);
+  });
+  function addAfter(text = '') {
+    const c = current();
+    if (!complete(c)) return notify(`请先补全${names(c).before}的${gaps(c.before, c).join('、')}。`);
+    c.after = { text, date: today(), channel: c.kind === 'answer' ? '' : c.before.channel };
+    touch();
+    render();
+    focusText('after');
+  }
+  $('sheet').addEventListener('click', (e) => {
+    const action = e.target.closest('[data-do]')?.dataset.do;
+    const c = current();
+    if (action === 'again') addAfter();
+    if (action === 'rewrite') addAfter(c.quote);
+    if (action === 'edit') editor('edit');
+    if (action === 'brief') toClipboard(brief(c));
+    if (action === 'drop') {
+      const kept = c.after;
+      delete c.after;
+      touch();
       render();
-      $('sampleText').focus();
-    }
-    if (e.target.id === 'drop')
-      confirmAction('移除第二条记录？', '第一条记录和依据将保留。', () => {
-        delete current().after;
-        side = 'before';
-        dirty = true;
-        render();
+      notify(`已移除${names(c).after}。`, {
+        label: '撤销',
+        run: () => {
+          if (!input.cases.includes(c) || c.after) return;
+          c.after = kept;
+          touch();
+          select(input.cases.indexOf(c));
+        },
       });
+    }
+  });
+
+  /* Rail events */
+  function openRail(open) {
+    $('rail').classList.toggle('open', open);
+    $('railToggle').setAttribute('aria-expanded', open);
+  }
+  $('railToggle').onclick = () => openRail(!$('rail').classList.contains('open'));
+  $('filters').onclick = (e) => {
+    const k = e.target.closest('[data-filter]')?.dataset.filter;
+    if (!k) return;
+    filter = k;
+    drawList();
+    $('filters').querySelector(`[data-filter=${filter}]`)?.focus();
   };
+  $('search').oninput = drawList;
   $('cases').onclick = (e) => {
     const item = e.target.closest('[data-index]');
-    if (item) select(Number(item.dataset.index));
+    if (!item) return;
+    openRail(false);
+    select(Number(item.dataset.index), true);
   };
-  $('reset').onclick = () => replace(() => editor('new'));
-  $('add').onclick = () => editor('add');
+  $('cases').onkeydown = (e) => {
+    const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const list = [...$('cases').querySelectorAll('[data-index]')];
+    const next = list[list.indexOf(document.activeElement) + step];
+    if (next) select(Number(next.dataset.index), true);
+  };
+  $('reset').onclick = $('start').onclick = () => replace(() => editor('new'));
+  $('add').onclick = () => {
+    openRail(false);
+    editor('add');
+  };
   $('edit').onclick = () => editor('edit');
   $('copycase').onclick = () => editor('copy');
   $('remove').onclick = () => {
     if (input.cases.length < 2) return;
-    confirmAction('删除本项？', '将移除该问题及所有关联样本。', () => {
-      input.cases.splice(selected, 1);
-      dirty = true;
-      select(Math.min(selected, input.cases.length - 1));
+    const at = selected,
+      owner = input,
+      [gone] = input.cases.splice(at, 1);
+    touch();
+    select(Math.min(at, input.cases.length - 1));
+    notify(`已删除 ${gone.id}。`, {
+      label: '撤销',
+      run: () => {
+        const taken = input.cases.some((c) => c.id === gone.id);
+        if (input !== owner || taken || input.cases.length >= 300) return notify('无法撤销，项目已经变化。');
+        input.cases.splice(Math.min(at, input.cases.length), 0, gone);
+        touch();
+        select(input.cases.indexOf(gone));
+      },
     });
   };
+
+  /* Files */
   $('help').onclick = () => $('guide').showModal();
   $('demo').onclick = () => {
     $('guide').close();
@@ -1864,59 +2872,112 @@ dialog h3 {
   };
   for (const btn of document.querySelectorAll('[data-close]'))
     btn.onclick = () => btn.closest('dialog').close();
-  $('load').onclick = () => replace(() => $('file').click());
-  $('file').onchange = async (e) => {
-    const file = e.target.files[0];
-    e.target.value = '';
-    if (!file) return;
+  async function open(file) {
     if (file.size > 32 * 1024 * 1024) return notify('超过 32 MB，请分批导入。');
     try {
       const raw = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer());
       const data = JSON.parse(raw);
-      use(data);
-      notify('已导入 ' + input.cases.length + ' 项。');
+      GeoClause.validate(data, { allowIncomplete: true });
+      replace(() => {
+        use(data);
+        notify('已导入 ' + input.cases.length + ' 项。');
+      });
     } catch (error) {
       notify(
         error instanceof SyntaxError || error instanceof TypeError
-          ? '请导入有效的 UTF-8 项目 JSON。'
+          ? '这不是有效的项目 JSON，当前内容没有变。'
           : error.message,
       );
     }
+  }
+  $('load').onclick = () => $('file').click();
+  $('file').onchange = (e) => {
+    const file = e.target.files[0];
+    e.target.value = '';
+    if (file) open(file);
   };
-  function save(markdown = false) {
+  const carriesFile = (e) => [...(e.dataTransfer?.types || [])].includes('Files');
+  window.addEventListener('dragover', (e) => {
+    if (!carriesFile(e)) return;
+    e.preventDefault();
+    $('drop').hidden = Boolean(document.querySelector('dialog[open]'));
+  });
+  window.addEventListener('dragleave', (e) => {
+    if (!e.relatedTarget) $('drop').hidden = true;
+  });
+  window.addEventListener('drop', (e) => {
+    if (!carriesFile(e)) return;
+    e.preventDefault();
+    $('drop').hidden = true;
+    if (!document.querySelector('dialog[open]') && e.dataTransfer.files[0]) open(e.dataTransfer.files[0]);
+  });
+  function download(text, name, type) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type }));
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  }
+  function save() {
     try {
-      const result = markdown ? GeoClause.audit(input) : null;
-      if (!markdown) GeoClause.validate(input, { allowIncomplete: true });
-      const blob = new Blob(
-        [markdown ? GeoReport.markdown(input, result) : JSON.stringify(input, null, 2) + '\n'],
-        { type: markdown ? 'text/markdown;charset=utf-8' : 'application/json' },
-      );
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'geoclause-' + today() + (markdown ? '.md' : '.json');
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-      if (!markdown) dirty = false;
-      notify(
-        markdown
-          ? '已请求下载 Markdown 报告，含原文。'
-          : '已请求下载 JSON，待填项也会保留。请确认文件已保存。',
-      );
+      GeoClause.validate(input, { allowIncomplete: true });
     } catch (error) {
-      const i = input.cases.findIndex((c) => inspect(c).error);
-      if (i >= 0) {
-        select(i);
-        if (inspect({ ...current(), after: undefined }).error) {
-          side = 'before';
-          drawEntry(current());
-          results();
-        }
-      }
+      notify(error.message);
+      return false;
+    }
+    download(JSON.stringify(input, null, 2) + '\n', `geoclause-${today()}.json`, 'application/json');
+    dirty = false;
+    savedOnce = true;
+    drawState();
+    notify('项目已交给浏览器下载，没填完的也会保留。');
+    return true;
+  }
+  function writeReport(cases, skipped) {
+    try {
+      const part = { version: 1, cases };
+      let text = GeoReport.markdown(part, GeoClause.audit(part));
+      if (skipped.length)
+        text = text.replace(
+          '\n\n',
+          () => `\n\n另有 ${skipped.length} 项没有填完，未列入本报告：${skipped.map((c) => GeoReport.safe(c.id)).join('、')}。\n\n`,
+        );
+      download(text + '\n', `geoclause-${today()}.md`, 'text/markdown;charset=utf-8');
+      notify('报告已交给浏览器下载，含原文。');
+    } catch (error) {
       notify(error.message);
     }
   }
-  $('report').onclick = () => save(true);
-  $('save').onclick = () => save();
+  function fillIn() {
+    const i = input.cases.findIndex((c) => !complete(c));
+    select(i);
+    const c = current();
+    const side = gaps(c.before, c).length ? 'before' : 'after';
+    const key = ['text', 'channel', 'date', 'citation'].find((k) => !c[side][k]?.trim());
+    const field = $('sheet').querySelector(`[data-side=${side}][data-key=${key}]`);
+    const box = field?.closest('details');
+    if (box) box.open = true;
+    field?.focus();
+  }
+  $('save').onclick = save;
+  $('report').onclick = () => {
+    const done = input.cases.filter(complete);
+    const skipped = input.cases.filter((c) => !complete(c));
+    if (!skipped.length) return writeReport(done, []);
+    if (!done.length) {
+      fillIn();
+      return notify('先把这一项填完，再导出报告。');
+    }
+    ask(`有 ${skipped.length} 项没填完`, `报告可以只含已填完的 ${done.length} 项，并注明缺了哪些。`, [
+      { label: '去补填', run: fillIn },
+      { label: '导出已填完的', primary: true, run: () => writeReport(done, skipped) },
+    ]);
+  };
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 's') {
+      e.preventDefault();
+      if (!document.querySelector('dialog[open]')) save();
+    }
+  });
   window.addEventListener('beforeunload', (e) => {
     if (dirty) {
       e.preventDefault();

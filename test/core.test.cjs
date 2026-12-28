@@ -4,7 +4,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { audit, validate } = require('../skills/geoclause/scripts/core.js');
+const { audit, validate, trace } = require('../skills/geoclause/scripts/core.js');
 const demo = require('../skills/geoclause/assets/demo.json');
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const item = (index = 0) => {
@@ -172,6 +172,38 @@ test('incomplete projects can be resumed, never audited as completed', () => {
   assert.throws(() => run(c));
   c.after.text = 42;
   assert.throws(() => validate(batch(c), { allowIncomplete: true }));
+});
+
+test('a full-width bar from a Chinese IME separates synonyms like the ASCII one', () => {
+  const c = item();
+  const wide = { ...c, value: c.value.replace('|', '｜'), conditions: c.conditions.map((t) => t.replace('|', '｜')) };
+  assert.equal(check(c.quote, wide).status, 'aligned');
+  assert.match(check('青屿器材最快36小时发货。', wide).findings[0].message, /「现货、审核通过后」/);
+});
+
+test('trace points at the original characters and accepts unfinished rules', () => {
+  const c = item();
+  const text = '另见 https://x.example/36h 说明。\n青屿器材 ３６.0 小时送达，或 1,236 小时。';
+  const marks = trace(c, text).flatMap((t) => t.marks);
+  assert.deepEqual(
+    marks.map((m) => [m.role, text.slice(m.start, m.end)]),
+    [
+      ['subject', '青屿器材'],
+      ['value', '３６.0 小时'],
+      ['forbidden', '送达'],
+      ['different', '1,236 小时'],
+    ],
+  );
+  const [t] = trace(c, c.quote);
+  assert.ok(t.subject && t.value && t.conditions.every(Boolean) && !t.forbidden.flat().length);
+  assert.deepEqual(trace({ subject: '', value: '|' }, c.quote)[0].marks, []);
+  assert.deepEqual(trace(c, ''), []);
+});
+
+test('the published single file matches its sources', () => {
+  const root = path.resolve(__dirname, '..');
+  const { html } = require('../build.cjs');
+  assert.equal(fs.readFileSync(path.join(root, 'dist/GeoClause.html'), 'utf8').replace(/\r\n/g, '\n'), html);
 });
 
 test('invalid schemas fail closed', () => {
